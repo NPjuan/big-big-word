@@ -23,6 +23,10 @@
 
       <!-- Navigation -->
       <nav class="nav-section">
+        <router-link to="/learning-hub" class="nav-link" exact-active-class="nav-link-active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h7a3 3 0 013 3v13a3 3 0 00-3-3H4V4zm16 0h-3a3 3 0 00-3 3" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span>Daily Hub</span>
+        </router-link>
         <router-link to="/" class="nav-link" exact-active-class="nav-link-active">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <path

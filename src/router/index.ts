@@ -4,6 +4,13 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
+      path: '/learning-hub',
+      alias: '/learning-hub-preview',
+      name: 'learning-hub',
+      component: () => import('@/pages/LearningHub.vue'),
+      meta: { title: 'English Learning Hub' },
+    },
+    {
       path: '/',
       component: () => import('@/layouts/MainLayout.vue'),
       children: [
