@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/learning-hub", "destination": "/index.html" },
+    { "source": "/learning-hub-preview", "destination": "/index.html" },
+    { "source": "/legacy", "destination": "/index.html" },
+    { "source": "/history", "destination": "/index.html" },
+    { "source": "/review", "destination": "/index.html" },
+    { "source": "/word/:id", "destination": "/index.html" }
+  ]
+}

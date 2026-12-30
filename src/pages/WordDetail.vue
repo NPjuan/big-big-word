@@ -484,7 +484,7 @@ const handleGetPhoneticLabel = (
 }
 
 const goBack = () => {
-  router.push('/')
+  router.push('/legacy')
 }
 
 const loadWordDetail = async () => {

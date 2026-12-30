@@ -68,7 +68,12 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>w.key===active.v
     <div class="shell">
       <header class="top">
         <div><div class="brand">English Learning Hub</div><p>Word in Motion · 个人英语学习</p></div>
-        <nav class="hub-nav"><router-link to="/review" class="back">原复习系统</router-link><router-link to="/" class="back">原词库</router-link></nav>
+        <nav class="hub-nav" aria-label="旧版功能">
+          <router-link to="/legacy" class="back legacy-link" aria-label="旧版词库：原学习、复习和历史记录">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v4H5zM6 7v14h12V7M10 11h4"/></svg>
+            <span>旧版词库</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </router-link>
+        </nav>
       </header>
       <div class="heading">
         <div class="heading-content"><h1>感受词义，而不只是背诵。</h1><p>13 期课程，{{ wordCount }} 个不同词，{{ catalog.length }} 条学习记录。</p></div>
@@ -223,7 +228,11 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>w.key===active.v
 @media(max-width:700px){.entry[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--accent)}.compare{padding:15px 17px}}
 
 
-.hub-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.hub-nav{display:flex;justify-content:flex-end;flex-shrink:0}
+.legacy-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;color:#646b7c;border-color:#e1e5ef;background:transparent;transition:background .15s,color .15s}
+.legacy-link:hover{background:#fff;color:#25293d;border-color:#cbd0dd}
+.legacy-link svg{flex-shrink:0}
+@media(max-width:360px){.top{flex-wrap:wrap}.hub-nav{margin-left:auto}}
 .heading{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .progress-card{flex:0 0 176px;background:#fff;border:1px solid #e1e5ef;padding:13px 16px;border-radius:12px;display:grid;gap:3px;color:#5f6680;font-size:13px}
 .progress-card strong{font-size:22px;color:var(--accent-dark)}.progress-track,.meter-track{height:9px;border-radius:10px;background:var(--surface);overflow:hidden}.progress-track>div,.meter-track span{height:100%;background:var(--accent);display:block;border-radius:10px;transition:width .35s ease}

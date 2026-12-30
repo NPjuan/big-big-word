@@ -4,14 +4,14 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/learning-hub',
-      alias: '/learning-hub-preview',
+      path: '/',
+      alias: ['/learning-hub', '/learning-hub-preview'],
       name: 'learning-hub',
       component: () => import('@/pages/LearningHub.vue'),
       meta: { title: 'English Learning Hub' },
     },
     {
-      path: '/',
+      path: '/legacy',
       component: () => import('@/layouts/MainLayout.vue'),
       children: [
         {
@@ -23,7 +23,7 @@ const router = createRouter({
           },
         },
         {
-          path: 'history',
+          path: '/history',
           name: 'history',
           component: () => import('@/pages/WordHistory.vue'),
           meta: {
@@ -31,7 +31,7 @@ const router = createRouter({
           },
         },
         {
-          path: 'review',
+          path: '/review',
           name: 'review',
           component: () => import('@/pages/ReviewSession.vue'),
           meta: {
@@ -39,7 +39,7 @@ const router = createRouter({
           },
         },
         {
-          path: 'word/:id',
+          path: '/word/:id',
           name: 'word-detail',
           component: () => import('@/pages/WordDetail.vue'),
           meta: {
