@@ -4,8 +4,9 @@ import { catalog, lessonTitles, lessonNumbers, wordCount, occurrences, toBlocks,
 import { motions, formWords } from '@/data/learningHub/motions'
 
 const search=ref('')
-const lesson=ref<number>(13)
-const selected=ref(catalog.find(w=>w.lesson===13)?.id ?? catalog[0]!.id)
+const latestLesson=lessonNumbers[0] ?? 1
+const lesson=ref<number>(latestLesson)
+const selected=ref(catalog.find(w=>w.lesson===latestLesson)?.id ?? catalog[0]!.id)
 const active=computed(()=>catalog.find(w=>w.id===selected.value) ?? catalog[0]!)
 const groups=computed(()=>{
   const q=search.value.trim().toLowerCase()
@@ -25,8 +26,8 @@ const approvedForm={
  adjust:{action:'调整字段间距，观察结构是否发生改变。',example:'I adjusted the spacing between the fields.',translation:'我微调了表单字段之间的间距。'},
  transform:{action:'把一张完整表单变成分步骤流程。',example:'We transformed the form into a step-by-step wizard.',translation:'我们把表单改造成了分步骤的向导。'},
 }
-const form=computed(()=>approvedForm[active.value.key as keyof typeof approvedForm])
-const scene=computed(()=>motions[active.value.key])
+const form=computed(()=>active.value.motion ? undefined : approvedForm[active.value.key as keyof typeof approvedForm])
+const scene=computed(()=>active.value.motion ?? motions[active.value.key])
 const frame=ref(0)
 const currentFrame=computed(()=>scene.value?.frames[frame.value]??[])
 const complete=computed(()=>!!scene.value && frame.value>=scene.value.frames.length-1)
@@ -41,9 +42,9 @@ const contextWords=computed(()=>occurrences(active.value.key))
 const lessonWords=computed(()=>catalog.filter(w=>w.lesson===active.value.lesson))
 function move(dir:number){const i=lessonWords.value.findIndex(w=>w.id===active.value.id);const next=lessonWords.value[i+dir];if(next){lesson.value=next.lesson;search.value='';choose(next)}}
 const feedback=computed(()=>{
- if(active.value.key==='adapt')return !phone.value?'先改变使用环境：切换到窄屏。':stacked.value?'这就是 adapt：根据新环境，改变原来的布局。':'环境已经改变，横排字段现在显得拥挤。试试改成纵排。'
- if(active.value.key==='adjust')return gap.value===8?'原来的间距为 8px。点击 + 或 − 微调。':'这就是 adjust：间距变了，表单的结构和内容没变。'
- if(active.value.key==='transform')return wizard.value?'这就是 transform：同样的内容，变成了全新的使用方式。':'现在是普通表单，所有字段在同一页。'
+ if(form.value && active.value.key==='adapt')return !phone.value?'先改变使用环境：切换到窄屏。':stacked.value?'这就是 adapt：根据新环境，改变原来的布局。':'环境已经改变，横排字段现在显得拥挤。试试改成纵排。'
+ if(form.value && active.value.key==='adjust')return gap.value===8?'原来的间距为 8px。点击 + 或 − 微调。':'这就是 adjust：间距变了，表单的结构和内容没变。'
+ if(form.value && active.value.key==='transform')return wizard.value?'这就是 transform：同样的内容，变成了全新的使用方式。':'现在是普通表单，所有字段在同一页。'
  return complete.value ? scene.value?.insight : frame.value ? '继续操作，观察发生了什么变化。' : '操作后观察画面变化，再体会这个词的含义。'
 })
 const recall=ref(false)
@@ -76,7 +77,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>w.key===active.v
         </nav>
       </header>
       <div class="heading">
-        <div class="heading-content"><h1>感受词义，而不只是背诵。</h1><p>13 期课程，{{ wordCount }} 个不同词，{{ catalog.length }} 条学习记录。</p></div>
+        <div class="heading-content"><h1>感受词义，而不只是背诵。</h1><p>{{ lessonNumbers.length }} 期课程，{{ wordCount }} 个不同词，{{ catalog.length }} 条学习记录。</p></div>
         <div class="progress-card"><span>互动体验</span><strong>{{ visited.length }} / {{ catalog.length }}</strong><div class="progress-track"><div :style="{width:visited.length/catalog.length*100+'%'}"></div></div></div>
       </div>
       <div class="layout">
@@ -96,7 +97,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>w.key===active.v
         </aside>
         <article :key="active.id" class="word">
           <section class="intro">
-            <div class="eyebrow">Lesson {{ String(active.lesson).padStart(2,'0') }} · {{ lessonTitles[active.lesson-1] }}</div>
+            <div class="eyebrow">Lesson {{ String(active.lesson).padStart(2,'0') }} · {{ lessonTitles[active.lesson-1] }}<template v-if="active.date"> · {{ active.date }}</template></div>
             <h2>{{ active.word }}</h2><p class="phonetic">{{ active.pronunciation }}</p>
             <div v-if="contextWords.length>1" class="occurrences"><span>重复学习于</span><button v-for="w in contextWords" :key="w.id" class="secondary" :aria-pressed="w.id===active.id" @click="choose(w)">第 {{ w.lesson }} 期</button></div>
             <h3>{{ active.meaning }}</h3><p>{{ active.core }}</p>
@@ -158,7 +159,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>w.key===active.v
           </section>
           <section class="card lesson-content">
             <span class="eyebrow">SCENES &amp; USAGE</span><h3>场景、词源、搭配与辨析</h3>
-            <p class="small">{{ active.supplement?'第 13 期原卡片全文暂未恢复；以下为补充教学。':'从历史课程恢复的可用内容；原交互图和可能缺失的段落未导入。' }}</p>
+            <p class="small">{{ active.date?'每日课程教学正文已同步，互动场景为网站重制。':active.supplement?'第 13 期原卡片全文暂未恢复；以下为补充教学。':'从历史课程恢复的可用内容；原交互图和可能缺失的段落未导入。' }}</p>
             <template v-for="(b,i) in blocks" :key="i">
               <h4 v-if="b.kind==='heading'">{{ b.text }}</h4>
               <div v-else-if="b.kind==='table'" class="table-scroll"><table><tbody><tr v-for="(row,j) in b.rows" :key="j"><template v-for="(c,k) in row" :key="k"><th v-if="j===0" scope="col">{{ c }}</th><td v-else>{{ c }}</td></template></tr></tbody></table></div>
