@@ -198,6 +198,8 @@ describe('Learning Hub entry points', () => {
       await wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Reconcile')!.trigger('click')
       expect(wrapper.get('.dictionary-word').attributes('href')).toBe('https://dictionary.cambridge.org/dictionary/english/reconcile')
       expect(wrapper.get('.dictionary-word').attributes('target')).toBe('_blank')
+      expect(wrapper.findAll('.intro a')).toHaveLength(1)
+      expect(wrapper.get('.pronunciation-button').text()).toBe('')
       await wrapper.get('.pronunciation-button').trigger('click')
       expect(speak).toHaveBeenCalledWith(expect.objectContaining({text:'Reconcile',lang:'en-US'}))
       expect(wrapper.get('.pronunciation-button').attributes('aria-pressed')).toBe('true')

@@ -12,7 +12,7 @@ const firstMonth=computed(()=>sorted.value[0]?.date.slice(0,7)??month.value)
 const lastMonth=computed(()=>latest.value?.date.slice(0,7)??month.value)
 const open=ref(false),root=ref<HTMLElement|null>(null),trigger=ref<HTMLButtonElement|null>(null)
 const hovered=ref<DatedLesson>()
-const above=ref(false),panelWidth=ref(362),panelLeft=ref(0),panelHeight=ref(460)
+const above=ref(false),beside=ref(false),panelWidth=ref(362),panelLeft=ref(0),panelHeight=ref(460),panelTop=ref(0)
 const week=['一','二','三','四','五','六','日']
 const parts=computed(()=>month.value.split('-').map(Number))
 const monthLabel=computed(()=>`${parts.value[0]}年 ${parts.value[1]}月`)
@@ -41,10 +41,19 @@ function measure(){
  const rect=trigger.value?.getBoundingClientRect()
  if(!rect)return
  panelWidth.value=Math.min(362,window.innerWidth-24)
- panelLeft.value=Math.min(0,window.innerWidth-12-rect.left-panelWidth.value)
  const below=window.innerHeight-rect.bottom-14,before=rect.top-14
- above.value=below<430&&before>below
- panelHeight.value=Math.max(140,Math.min(490,above.value?before:below))
+ beside.value=window.innerWidth-rect.right>=panelWidth.value+22
+ if(beside.value){
+  above.value=false
+  panelHeight.value=Math.min(490,window.innerHeight-24)
+  panelLeft.value=rect.width+10
+  panelTop.value=Math.max(12,Math.min(rect.top,window.innerHeight-panelHeight.value-12))-rect.top
+ }else{
+  panelLeft.value=Math.min(0,window.innerWidth-12-rect.left-panelWidth.value)
+  above.value=below<430&&before>below
+  panelHeight.value=Math.max(140,Math.min(490,above.value?before:below))
+ }
+
 }
 function show(){
  month.value=(selected.value?.date??latest.value?.date??month.value).slice(0,7)
@@ -66,7 +75,7 @@ watch(selected,l=>{if(l&&!open.value)month.value=l.date.slice(0,7)})
    <span class="calendar-selection"><b>{{selected?shortDate(selected.date):'全部词汇'}}</b><small>{{selected?('第 '+String(selected.number).padStart(2,'0')+' 期'):'所有课程'}}</small></span>
    <svg class="trigger-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
   </button>
-  <div v-if="open" id="lesson-calendar-popover" class="calendar-popover" :class="{above}" :style="{width:panelWidth+'px',left:panelLeft+'px',maxHeight:panelHeight+'px'}" role="dialog" aria-label="选择课程日期">
+  <div v-if="open" id="lesson-calendar-popover" class="calendar-popover" :class="{above,beside}" :style="{width:panelWidth+'px',left:panelLeft+'px',maxHeight:panelHeight+'px','--panel-top':panelTop+'px'}" role="dialog" aria-label="选择课程日期">
    <div class="calendar-top"><span>选择学习日期</span><span>{{monthLessons.length}} 天课程</span></div>
    <div class="calendar-toolbar">
     <strong>{{monthLabel}}</strong>
@@ -92,10 +101,10 @@ watch(selected,l=>{if(l&&!open.value)month.value=l.date.slice(0,7)})
 <style scoped>
 .lesson-calendar{position:relative;min-width:0}
 .calendar-trigger{width:100%;display:flex;align-items:center;gap:10px;padding:10px 11px;background:#fff;border:1px solid #dce5f0;border-radius:12px;text-align:left;font:inherit;cursor:pointer;min-height:56px;transition:background .15s,border-color .15s,box-shadow .15s}.calendar-trigger:hover,.calendar-trigger[aria-expanded=true]{border-color:#a1bff1;background:#f7faff;box-shadow:0 0 0 3px #e9f1ff}.date-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#edf4ff;color:#4773bb;flex-shrink:0}.date-icon svg{width:20px;height:20px}.calendar-selection{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}.calendar-selection b{font-size:14px;line-height:1.4;color:#2b4161;font-weight:750;white-space:nowrap}.calendar-selection small{font-size:11px;line-height:1.4;color:#7890ad}.trigger-chevron{width:17px;height:17px;color:#7389a6;transition:transform .15s;flex-shrink:0}.calendar-trigger[aria-expanded=true] .trigger-chevron{transform:rotate(180deg)}
-.calendar-popover{position:absolute;top:calc(100% + 9px);z-index:40;padding:20px;border:1px solid #dce5f0;background:white;border-radius:19px;box-shadow:0 18px 50px #1f365a25,0 3px 10px #1f365a0b;overflow:auto;scrollbar-width:thin;scrollbar-color:#d0d5dc transparent;scrollbar-gutter:stable;animation:cal-appear .15s ease}.calendar-popover.above{top:auto;bottom:calc(100% + 9px)}@keyframes cal-appear{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
-.calendar-top{display:flex;justify-content:space-between;align-items:center;color:#8a9bb2;font-size:11px;font-weight:650;letter-spacing:.02em;margin-bottom:12px}.calendar-top span:last-child{font-weight:500}.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.calendar-toolbar strong{font-size:20px;letter-spacing:-.7px;color:#263d60;font-weight:750}.calendar-arrows{display:flex;gap:6px}.month-nav{display:grid;place-items:center;width:31px;height:31px;border:1px solid #e4eaf3;background:#fff;border-radius:9px;color:#52739d;cursor:pointer;padding:0}.month-nav svg{width:17px;height:17px}.month-nav:hover:not(:disabled){background:#eaf2ff;color:#2563eb}.month-nav:disabled{opacity:.32;cursor:default}
+.calendar-popover{position:absolute;top:calc(100% + 9px);z-index:40;padding:18px;border:1px solid #dce5f0;background:white;border-radius:19px;box-shadow:0 18px 50px #1f365a25,0 3px 10px #1f365a0b;overflow:auto;scrollbar-width:thin;scrollbar-color:#d0d5dc transparent;scrollbar-gutter:stable;animation:cal-appear .15s ease}.calendar-popover.above{top:auto;bottom:calc(100% + 9px)}.calendar-popover.beside{top:var(--panel-top);bottom:auto}@keyframes cal-appear{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.calendar-top{display:flex;justify-content:space-between;align-items:center;color:#8a9bb2;font-size:11px;font-weight:650;letter-spacing:.02em;margin-bottom:9px}.calendar-top span:last-child{font-weight:500}.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.calendar-toolbar strong{font-size:20px;letter-spacing:-.7px;color:#263d60;font-weight:750}.calendar-arrows{display:flex;gap:6px}.month-nav{display:grid;place-items:center;width:31px;height:31px;border:1px solid #e4eaf3;background:#fff;border-radius:9px;color:#52739d;cursor:pointer;padding:0}.month-nav svg{width:17px;height:17px}.month-nav:hover:not(:disabled){background:#eaf2ff;color:#2563eb}.month-nav:disabled{opacity:.32;cursor:default}
 .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.weekday{font-size:11px;color:#929fb1;font-weight:600;padding:2px 0 6px}.calendar-day{position:relative;min-width:0;min-height:37px;display:grid;place-content:center;border:1px solid transparent;border-radius:10px;padding:0 0 4px;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;line-height:1;background:transparent;color:#bdc6d1}.calendar-day.available{color:#355174;font-weight:650;cursor:pointer}.calendar-day.available:hover,.calendar-day.available:focus-visible{background:#edf4ff;color:#2563eb;border-color:#d6e5ff;outline:none}.calendar-day.available i{width:5px;height:5px;position:absolute;bottom:4px;left:calc(50% - 2.5px);border-radius:50%;background:#7aa6ec}.calendar-day.completed i{background:#22a55a}.calendar-day[aria-pressed=true]{background:#2563eb;color:white;border-color:#2563eb;box-shadow:0 3px 8px #2563eb2b}.calendar-day[aria-pressed=true]:hover,.calendar-day[aria-pressed=true]:focus-visible{background:#1d4ed8;color:white;border-color:#1d4ed8}.calendar-day[aria-pressed=true] i{background:#fff}.calendar-day[aria-pressed=true].completed i{background:#b6f4ca}.calendar-day.unavailable{color:#bdc6d1}
 .calendar-legend{display:flex;align-items:center;gap:10px;margin-top:11px;padding:0 0 2px;font-size:11px;color:#8494a9;white-space:nowrap}.calendar-legend>span{display:flex;align-items:center;gap:4px}.calendar-legend i{width:6px;height:6px;border-radius:50%;background:#7aa6ec}.calendar-legend i.done-dot{background:#22a55a}.all-lessons{margin-left:auto;border:0;padding:4px 0;color:#466eaf;font:inherit;font-weight:650;cursor:pointer;background:transparent}.all-lessons:hover,.all-lessons[aria-pressed=true]{color:#1d4ed8;text-decoration:underline}
-.date-preview{display:grid;align-content:start;gap:6px;margin-top:14px;background:#f4f7fc;border:1px solid #e2eaf5;border-radius:12px;padding:12px;min-height:102px}.preview-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#7490b3;font-size:11px;font-weight:650}.preview-meta span:last-child{font-weight:500;color:#6c819e}.date-preview>strong{font-size:14px;line-height:1.45;color:#2d476b;font-weight:720;min-width:0;overflow-wrap:anywhere}.preview-words{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;align-content:start;min-height:43px}.preview-words span{display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:#41628d;background:white;border:1px solid #e0e9f5;padding:3px 6px;border-radius:6px;line-height:1.35}.date-preview p{font-size:11px;color:#7d8da4;margin:0}
+.date-preview{display:grid;align-content:start;gap:6px;margin-top:10px;background:#f4f7fc;border:1px solid #e2eaf5;border-radius:12px;padding:11px;min-height:91px}.preview-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#7490b3;font-size:11px;font-weight:650}.preview-meta span:last-child{font-weight:500;color:#6c819e}.date-preview>strong{font-size:14px;line-height:1.45;color:#2d476b;font-weight:720;min-width:0;overflow-wrap:anywhere}.preview-words{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;align-content:start;min-height:0}.preview-words span{display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:#41628d;background:white;border:1px solid #e0e9f5;padding:3px 6px;border-radius:6px;line-height:1.35}.date-preview p{font-size:11px;color:#7d8da4;margin:0}
 @media(max-width:420px){.calendar-popover{padding:15px}.calendar-grid{gap:3px}.calendar-day{min-height:35px}.calendar-legend{gap:6px;font-size:10px}.date-preview{padding:10px}}@media(prefers-reduced-motion:reduce){.calendar-popover,.calendar-trigger,.trigger-chevron{animation:none;transition:none}}
 </style>
