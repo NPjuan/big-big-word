@@ -382,6 +382,6 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
 /* Completion is a quiet folded corner; selection stays a separate blue tint. */
 .entry{position:relative;padding-right:17px;padding-bottom:11px}
 .entry .done-corner{position:absolute;right:0;bottom:0;width:25px;height:25px;background:#249b64;color:white;clip-path:polygon(100% 0,100% 100%,0 100%);border-bottom-right-radius:11px;pointer-events:none}
-.done-corner svg{position:absolute;width:12px;height:12px;right:2px;bottom:2px}
+.done-corner svg{position:absolute;width:12px;height:12px;right:2px;bottom:2px;color:#fff}
 @media(max-width:760px){.entry{padding-right:17px;padding-bottom:11px}.entry .done-corner{width:23px;height:23px}}
 </style>
