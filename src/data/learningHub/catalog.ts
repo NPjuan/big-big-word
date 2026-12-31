@@ -43,7 +43,7 @@ export const occurrences = (key: string) => catalog.filter(w=>w.key===key)
 export type TextBlock = {kind:'heading'|'text'|'table'; text:string; rows?:string[][]}
 export function toBlocks(body: string): TextBlock[] {
   const result:TextBlock[] = []
-  const clean = (s:string) => s.replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\*([^*]+)\*/g,'$1').replace(/\\([.!?\-])/g,'$1').replace(/^#+\s*/,'')
+  const clean = (s:string) => s.replace(/\*\*([^*]+)\*\*/g,'$1').replace(/\*([^*]+)\*/g,'$1').replace(/\\([.!?+\-])/g,'$1').replace(/^#+\s*/,'')
   for (const block of body.split(/\n\s*\n/)) {
     const value=block.trim()
     if(!value||value==='---')continue

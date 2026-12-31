@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import router from '../router'
 import LearningHub from '../pages/LearningHub.vue'
-import { catalog, dailyLessons, lessonNumbers, lessonTitles } from '../data/learningHub/catalog'
+import { catalog, dailyLessons, lessonNumbers, lessonTitles, toBlocks } from '../data/learningHub/catalog'
 
 const progressKey = 'english-learning-hub:experienced:v1'
 async function pickLesson(wrapper:VueWrapper, n:number) {
@@ -116,6 +116,18 @@ describe('Learning Hub entry points', () => {
     await wrapper.get('.search-clear').trigger('click')
     expect(wrapper.get('#lesson-filter').text()).toContain('第 01 期')
     expect(wrapper.findAll('.entry')).toHaveLength(5)
+    wrapper.unmount()
+  })
+
+  it('renders escaped plus signs in etymology as literal plus signs', async () => {
+    expect(toBlocks('## \\+')).toEqual([{kind:'heading',text:'+'}])
+    const wrapper=mount(LearningHub,{global:{plugins:[router]}})
+    await pickLesson(wrapper,15)
+    for(const word of ['Express','Convince','Reconcile']){
+      await wrapper.findAll('.entry').find(el=>el.get('strong').text()===word)!.trigger('click')
+      expect(wrapper.findAll('.lesson-content h4').some(el=>el.text()==='+')).toBe(true)
+      expect(wrapper.get('.lesson-content').text()).not.toContain('\\+')
+    }
     wrapper.unmount()
   })
 
