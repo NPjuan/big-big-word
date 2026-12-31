@@ -163,11 +163,10 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
     <div class="shell">
       <header class="top">
         <div class="brand" aria-label="Word in Motion"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 9.7 10.7 23 16 13.3 21.3 23 26.5 9.7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5.8h6.5M2.8 9.7h2.7" stroke="#9dc6ff" stroke-width="2" stroke-linecap="round"/><circle cx="26.5" cy="5.8" r="2" fill="#b8e7ff"/></svg></span><div class="brand-copy"><div class="brand-wordmark">Word <i>in</i> <span>Motion<span class="brand-period">.</span></span></div></div></div>
-        <AuthorSignature/>
+        <div class="header-tools"><AuthorSignature/><DailyProgressCard :learned="newlyLearned" :reviewed="reviewedToday" :goal="DAILY_GOAL"/></div>
       </header>
       <div class="heading">
         <div class="heading-content"><div class="heading-kicker"><span class="status-dot"></span> DAILY ENGLISH · 每日沉浸词汇</div><h1>感受词义，而不只是背诵。</h1><p class="daily-motto">{{ welcomeMotto }}</p></div>
-        <DailyProgressCard :learned="newlyLearned" :reviewed="reviewedToday" :goal="DAILY_GOAL"/>
       </div>
       <div class="layout">
         <aside ref="catalogRoot" class="catalog" :class="{'catalog-open':mobileCatalogOpen}" aria-label="词汇" @keydown.esc="closeMobileCatalog(true)">
@@ -295,7 +294,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
             <LessonBody :body="active.body"/>
           </section>
           <section class="card"><span class="eyebrow">ACTIVE RECALL</span><h3>试着用自己的话回忆词义</h3><p>{{ active.word }} 的核心感觉是什么？</p><button class="secondary recall" :aria-expanded="recall" @click="recall=!recall">{{ recall?'隐藏答案':'看看答案' }}</button><p v-if="recall" class="feedback">{{ active.core }}</p></section>
-          <div class="lesson-navigation"><button class="secondary" :disabled="lessonWords[0]?.id===active.id" @click="move(-1)">上一个词</button><button class="primary" :aria-pressed="Boolean(activeDayKind)" :title="activeDayKind?'点击撤销今天的完成记录':undefined" @click="mark">{{ completionLabel }}</button><button class="secondary" :disabled="lessonWords[lessonWords.length-1]?.id===active.id" @click="move(1)">下一个词</button></div>
+          <div class="lesson-navigation" :class="{'mobile-navigation-hidden':mobileCatalogOpen}" aria-label="词汇学习操作"><button class="secondary nav-prev" aria-label="上一个词" :disabled="lessonWords[0]?.id===active.id" @click="move(-1)"><svg class="nav-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 5-5 5 5 5"/></svg><span>上一个词</span></button><button class="primary" :aria-pressed="Boolean(activeDayKind)" :title="activeDayKind?'点击撤销今天的完成记录':undefined" @click="mark">{{ completionLabel }}</button><button class="secondary nav-next" aria-label="下一个词" :disabled="lessonWords[lessonWords.length-1]?.id===active.id" @click="move(1)"><span>下一个词</span><svg class="nav-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 5 5 5-5 5"/></svg></button></div>
           <div v-if="visited.includes(active.id)&&activeDayKind!=='learned'" class="undo-experience"><button type="button" class="text-button" @click="undoExperience">取消累计体验标记</button></div>
           <p v-if="!saved" class="small" role="alert">浏览器不能保存体验记录，此次标记仅本次会话有效。</p>
         </article>
@@ -440,4 +439,34 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
 @media(prefers-reduced-motion:reduce){.mobile-catalog-chevron{transition:none}}
 .top{align-items:center}.word-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}.word-title-row h2{flex:1;min-width:0}.intro .lesson-date{flex-shrink:0;color:#8194ae;font-size:12px;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.015em}
 @media(max-width:760px){.word-title-row{gap:7px}.intro .lesson-date{font-size:10px}.intro .lesson-date.mobile-date-redundant{display:none}}
+/* Reader-first layout: a short sticky masthead replaces the oversized hero and dashboard. */
+.shell{padding-top:8px}
+.top{position:sticky;top:0;z-index:30;gap:12px;padding:9px 0;border-bottom:1px solid #e1e8f2;background:rgba(246,248,252,.96);backdrop-filter:blur(12px)}
+.header-tools{display:flex;align-items:center;gap:15px;flex-shrink:0}
+.brand-mark{width:36px;height:36px;border-radius:10px}.brand-mark svg{width:28px;height:28px}.brand-wordmark{font-size:22px;letter-spacing:-.9px}
+.heading{padding:12px 0 15px;gap:0;align-items:center;min-height:0}
+.heading-content{display:flex;gap:7px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.heading .heading-kicker{display:none}
+.heading h1{font-size:18px;line-height:1.4;letter-spacing:-.3px;margin:0;font-weight:700}
+.heading-content .daily-motto{font-size:13px;margin:0;line-height:1.5;color:#71839d}
+.catalog{top:70px}
+.nav-arrow{display:none}
+@media(max-width:760px){
+ .shell{padding:5px 12px calc(72px + env(safe-area-inset-bottom,0px))}
+ .top{padding:7px 0;gap:6px}
+ .header-tools{gap:7px}
+ .brand{gap:6px}.brand-mark{width:30px;height:30px;border-radius:9px}.brand-mark svg{width:23px;height:23px}.brand-wordmark{font-size:18px;letter-spacing:-.65px}
+ .heading{padding:9px 0 10px}.heading-content{display:block}
+ .heading h1{display:none}.heading-content .daily-motto{font-size:11px;line-height:1.5;padding:0 1px}
+ .catalog{top:auto}
+ .word{scroll-margin-top:62px}
+ .lesson-navigation{position:fixed;z-index:25;bottom:0;left:0;right:0;padding:7px 13px max(7px,env(safe-area-inset-bottom,0px));background:rgba(250,251,254,.96);backdrop-filter:blur(12px);border-top:1px solid #dce5f2;box-shadow:0 -4px 18px #33496d0a;display:flex;flex-wrap:nowrap;align-items:center;gap:9px}
+ .lesson-navigation button{min-height:43px;border-radius:11px;margin:0}
+ .lesson-navigation .nav-prev,.lesson-navigation .nav-next{flex:0 0 44px;display:grid;place-items:center;padding:0}
+ .nav-prev span,.nav-next span{display:none}
+ .nav-arrow{display:block;width:20px;height:20px}
+ .lesson-navigation .primary{flex:1 1 auto;font-size:14px}
+ .lesson-navigation.mobile-navigation-hidden{visibility:hidden;pointer-events:none}
+}
+@media(max-width:360px){.header-tools{gap:5px}.brand{gap:5px}.brand-mark{width:26px;height:26px}.brand-mark svg{width:20px;height:20px}.brand-wordmark{font-size:16px;letter-spacing:-.55px}}
 </style>

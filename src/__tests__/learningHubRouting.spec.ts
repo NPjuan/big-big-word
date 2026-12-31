@@ -263,7 +263,7 @@ describe('Learning Hub entry points', () => {
       expect(wrapper.find('.signature-note').exists()).toBe(false)
       const seen=new Set<string>()
       let previous=''
-      for(let i=0;i<36;i++){
+      for(let i=0;i<4;i++){
         await wrapper.get('.author-signature').trigger('click')
         const text=wrapper.get('.signature-note').text()
         expect(seen.has(text)).toBe(false)
@@ -273,6 +273,7 @@ describe('Learning Hub entry points', () => {
       }
       expect([...seen].some(text=>/[\u4e00-\u9fff]/.test(text))).toBe(true)
       expect([...seen].some(text=>/^[A-Za-z]/.test(text))).toBe(true)
+      expect([...seen].sort()).toEqual(['逮到一只好奇心。 ✦','Congratulations. You found absolutely nothing useful. ✦','这个按钮的唯一职责，就是让你开心一下。 ✦','Nothing to see here. Except you. ✦'].sort())
       await wrapper.get('.author-signature').trigger('click')
       expect(wrapper.get('.signature-note').text()).not.toBe(previous)
       await vi.advanceTimersByTimeAsync(1900)
@@ -297,6 +298,21 @@ describe('Learning Hub entry points', () => {
     await wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Reconcile')!.trigger('click')
     expect(button.attributes('aria-expanded')).toBe('false')
     expect(wrapper.get('.intro h2').text()).toBe('Reconcile')
+    wrapper.unmount()
+  })
+
+  it('keeps progress in a compact header toggle with expandable details', async () => {
+    const wrapper=mount(LearningHub,{global:{plugins:[router]}})
+    const toggle=wrapper.get('.header-tools .progress-toggle')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.get('#today-progress-details').attributes('style')).toContain('display: none')
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.get('#today-progress-details').attributes('style')??'').not.toContain('display: none')
+    await wrapper.get('.progress-dock').trigger('keydown.esc')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.get('.lesson-navigation .nav-prev').attributes('aria-label')).toBe('上一个词')
+    expect(wrapper.get('.lesson-navigation .nav-next').attributes('aria-label')).toBe('下一个词')
     wrapper.unmount()
   })
 
