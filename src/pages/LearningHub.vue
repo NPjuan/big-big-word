@@ -418,7 +418,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
  .heading-kicker,.heading-content h1{display:none}
  .heading-content .today-status{font-size:11px;line-height:1.4;margin:0;padding:0 2px;color:#6b819d}
  .heading :deep(.today-card){order:1;padding:8px 11px;gap:5px 10px}
- .heading :deep(.daily-segments){margin-top:0}
+ .heading :deep(.daily-progress-track){margin-top:0}
  .layout{gap:13px}
  .catalog{position:relative!important;top:auto;z-index:5;background:transparent;border:0;box-shadow:none;padding:0;max-height:none;overflow:visible}
  .mobile-catalog-toggle{width:100%;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #dce5f0;border-radius:12px;text-align:left;padding:8px 10px;min-height:47px;font:inherit;cursor:pointer;color:#334d70}

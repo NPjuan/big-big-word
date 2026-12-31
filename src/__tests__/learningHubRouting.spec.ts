@@ -274,7 +274,8 @@ describe('Learning Hub entry points', () => {
     for(let learned=0;learned<=5;learned++){
       await wrapper.setProps({learned})
       expect(wrapper.get('.mood-face').text()).toBe(faces[learned])
-      expect(wrapper.findAll('.daily-segments .filled')).toHaveLength(learned)
+      expect(wrapper.get('.daily-progress-fill').attributes('style')).toContain(`width: ${learned*20}%`)
+      expect(wrapper.get('.daily-progress-track').attributes('aria-valuenow')).toBe(String(learned))
     }
     await wrapper.setProps({learned:0,reviewed:1})
     expect(wrapper.get('.mood-face').text()).toBe('😊')
