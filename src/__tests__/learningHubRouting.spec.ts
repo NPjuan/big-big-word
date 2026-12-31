@@ -5,6 +5,7 @@ import LearningHub from '../pages/LearningHub.vue'
 import { inlineTokens } from '../data/learningHub/content'
 import { DAILY_PROGRESS_KEY, dateKey, dayProgress, recordDaily } from '../data/learningHub/dailyProgress'
 import { MOTTO_KEY, nextWelcomeMotto, welcomeMottos } from '../data/learningHub/mottos'
+import BrandMark from '../components/learningHub/BrandMark.vue'
 import AuthorSignature from '../components/learningHub/AuthorSignature.vue'
 import DailyProgressCard from '../components/learningHub/DailyProgressCard.vue'
 import LessonCalendar from '../components/learningHub/LessonCalendar.vue'
@@ -246,13 +247,26 @@ describe('Learning Hub entry points', () => {
       previous=motto
     }
     expect(nextWelcomeMotto(localStorage)).not.toBe(previous)
-    const first=mount(LearningHub,{global:{plugins:[router]}})
-    const initial=first.get('.daily-motto').text()
-    expect(first.find('.brand-caption').exists()).toBe(false)
-    first.unmount()
-    const later=mount(LearningHub,{global:{plugins:[router]}})
-    expect(later.get('.daily-motto').text()).not.toBe(initial)
-    later.unmount()
+    const wrapper=mount(LearningHub,{global:{plugins:[router]}})
+    expect(wrapper.find('.brand-caption').exists()).toBe(false)
+    expect(wrapper.find('.daily-motto').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('tracks pointer movement anywhere on the page and recenters when it leaves', async () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('requestAnimationFrame',(cb:FrameRequestCallback)=>setTimeout(()=>cb(0),0))
+    vi.stubGlobal('cancelAnimationFrame',clearTimeout)
+    const wrapper=mount(BrandMark)
+    try{
+      vi.spyOn(wrapper.element,'getBoundingClientRect').mockReturnValue({left:10,top:10,width:32,height:32,right:42,bottom:42,x:10,y:10,toJSON:()=>({})})
+      document.dispatchEvent(new MouseEvent('pointermove',{clientX:600,clientY:300}))
+      await vi.advanceTimersByTimeAsync(10)
+      expect(wrapper.get('.brand-eyes').attributes('style')).toMatch(/translate\(1\.[0-9]+px,\s*0\.[0-9]+px\)/)
+      document.dispatchEvent(new Event('pointerleave'))
+      await vi.advanceTimersByTimeAsync(1)
+      expect(wrapper.get('.brand-eyes').attributes('style')).toMatch(/translate\(0px,\s*0px\)/)
+    }finally{wrapper.unmount();vi.unstubAllGlobals();vi.useRealTimers()}
   })
 
   it('reveals a private-feeling signature easter egg only when clicked', async () => {
@@ -301,9 +315,10 @@ describe('Learning Hub entry points', () => {
     wrapper.unmount()
   })
 
-  it('keeps progress in a compact header toggle with expandable details', async () => {
+  it('keeps a full desktop progress card and a compact expandable mobile dock', async () => {
     const wrapper=mount(LearningHub,{global:{plugins:[router]}})
-    const toggle=wrapper.get('.header-tools .progress-toggle')
+    expect(wrapper.get('.desktop-progress .today-card').attributes('style')??'').not.toContain('display: none')
+    const toggle=wrapper.get('.mobile-progress-dock .progress-toggle')
     expect(toggle.attributes('aria-expanded')).toBe('false')
     expect(wrapper.get('#today-progress-details').attributes('style')).toContain('display: none')
     await toggle.trigger('click')
@@ -337,7 +352,6 @@ describe('Learning Hub entry points', () => {
     const wrapper=mount(LearningHub,{global:{plugins:[router]}})
     await pickLesson(wrapper,15)
     const action=()=>wrapper.get('.lesson-navigation .primary')
-    const visitMotto=wrapper.get('.daily-motto').text()
     expect(action().text()).toBe('完成复习')
     expect(wrapper.get('.daily-review-value').text()).toBe('0 个')
     await action().trigger('click')
@@ -353,7 +367,6 @@ describe('Learning Hub entry points', () => {
     expect(action().text()).toBe('标记已体验')
     await action().trigger('click')
     expect(wrapper.get('.daily-learning-value').text()).toBe('1 / 5')
-    expect(wrapper.get('.daily-motto').text()).toBe(visitMotto)
     const saved=JSON.parse(localStorage.getItem(DAILY_PROGRESS_KEY)||'{}')
     expect(saved[dateKey()]).toEqual({learned:['15-assure'],reviewed:['15-express']})
     const express=wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Express')!
@@ -378,7 +391,7 @@ describe('Learning Hub entry points', () => {
     await router.push('/')
     await router.isReady()
     const wrapper = mount(LearningHub, { global: { plugins: [router] } })
-    expect(wrapper.text()).toContain('感受词义，而不只是背诵。')
+    expect(wrapper.text()).toContain('Word in Motion.')
     expect(wrapper.findAll('.hub-nav a')).toHaveLength(0)
     expect(wrapper.find('.legacy-link').exists()).toBe(false)
     await pickLesson(wrapper,13)

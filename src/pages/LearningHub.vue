@@ -7,7 +7,7 @@ import LessonCalendar from '@/components/learningHub/LessonCalendar.vue'
 import LessonBody from '@/components/learningHub/LessonBody.vue'
 import DailyProgressCard from '@/components/learningHub/DailyProgressCard.vue'
 import AuthorSignature from '@/components/learningHub/AuthorSignature.vue'
-import { welcomeMottoForVisit } from '@/data/learningHub/mottos'
+import BrandMark from '@/components/learningHub/BrandMark.vue'
 import { DAILY_GOAL, DAILY_PROGRESS_KEY, dateKey, dayProgress, readDailyProgress, recordDaily, type DailyProgress } from '@/data/learningHub/dailyProgress'
 
 const search=ref('')
@@ -126,7 +126,6 @@ const today=ref(dateKey())
 const currentDay=computed(()=>dayProgress(dailyLog.value,today.value))
 const newlyLearned=computed(()=>currentDay.value.learned.length)
 const reviewedToday=computed(()=>currentDay.value.reviewed.length)
-const welcomeMotto=welcomeMottoForVisit()
 function refreshDate(){today.value=dateKey()}
 let dateTimer:ReturnType<typeof setInterval>|undefined
 onMounted(()=>{dateTimer=setInterval(refreshDate,60000);window.addEventListener('focus',refreshDate)})
@@ -162,12 +161,9 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
   <main class="hub">
     <div class="shell">
       <header class="top">
-        <div class="brand" aria-label="Word in Motion"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 9.7 10.7 23 16 13.3 21.3 23 26.5 9.7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5.8h6.5M2.8 9.7h2.7" stroke="#9dc6ff" stroke-width="2" stroke-linecap="round"/><circle cx="26.5" cy="5.8" r="2" fill="#b8e7ff"/></svg></span><div class="brand-copy"><div class="brand-wordmark">Word <i>in</i> <span>Motion<span class="brand-period">.</span></span></div></div></div>
-        <div class="header-tools"><AuthorSignature/><DailyProgressCard :learned="newlyLearned" :reviewed="reviewedToday" :goal="DAILY_GOAL"/></div>
+        <div class="brand" aria-label="Word in Motion"><BrandMark/><div class="brand-copy"><div class="brand-wordmark">Word <i>in</i> <span>Motion<span class="brand-period">.</span></span></div></div></div>
+        <div class="header-tools"><AuthorSignature/><DailyProgressCard class="mobile-progress-dock" :learned="newlyLearned" :reviewed="reviewedToday" :goal="DAILY_GOAL"/></div>
       </header>
-      <div class="heading">
-        <div class="heading-content"><div class="heading-kicker"><span class="status-dot"></span> DAILY ENGLISH · 每日沉浸词汇</div><h1>感受词义，而不只是背诵。</h1><p class="daily-motto">{{ welcomeMotto }}</p></div>
-      </div>
       <div class="layout">
         <aside ref="catalogRoot" class="catalog" :class="{'catalog-open':mobileCatalogOpen}" aria-label="词汇" @keydown.esc="closeMobileCatalog(true)">
           <button ref="mobileCatalogTrigger" class="mobile-catalog-toggle" type="button" :aria-expanded="mobileCatalogOpen" aria-controls="catalog-controls" @click="toggleMobileCatalog">
@@ -194,6 +190,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
         </aside>
         <article id="active-word" :key="active.id" class="word">
           <section class="intro">
+            <div class="intro-main">
             <div class="word-title-row">
             <h2><a :href="dictionaryUrl" target="_blank" rel="noopener noreferrer" class="dictionary-word" :aria-label="'在剑桥词典查询 '+active.word+'（新标签页）'" title="打开剑桥词典">{{ active.word }}<svg class="dictionary-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h5v5M16 4l-7 7M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3"/></svg></a></h2>
               <time class="lesson-date" :class="{'mobile-date-redundant':lesson===active.lesson&&!search}" :datetime="lessonDates[active.lesson]" :title="lessonTitles[active.lesson-1]">{{lessonDates[active.lesson]}}</time>
@@ -202,6 +199,8 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
             <p v-if="speechError" class="speech-error" role="status">{{speechError}}</p>
             <div v-if="contextWords.length>1" class="occurrences"><span>重复学习于</span><button v-for="w in contextWords" :key="w.id" class="secondary" :aria-pressed="w.id===active.id" @click="choose(w)">{{lessonDates[w.lesson]}}</button></div>
             <h3>{{ active.meaning }}</h3><p>{{ active.core }}</p>
+            </div>
+            <DailyProgressCard class="desktop-progress" mode="panel" :learned="newlyLearned" :reviewed="reviewedToday" :goal="DAILY_GOAL"/>
           </section>
           <section class="card motion-card">
             <div class="card-heading"><div><span class="eyebrow motion-eyebrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1.8v4M10 14.2v4M1.8 10h4M14.2 10h4M4.3 4.3l2.8 2.8m5.8 5.8 2.8 2.8m0-11.4-2.8 2.8m-5.8 5.8-2.8 2.8" stroke-linecap="round"/></svg> {{staticScene?'WORD IN PICTURE':'WORD IN MOTION'}}</span><h3>{{staticScene?'一眼看懂词义':'亲手试一试'}}</h3></div><button v-if="!staticScene" class="text-button reset-button" @click="reset"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10a7 7 0 1 1 2 5M3 10V4m0 6h6" stroke-linecap="round" stroke-linejoin="round"/></svg>重置</button></div>
@@ -397,7 +396,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
 @media(max-height:520px){.catalog{position:static}}
 .daily-motto{max-width:100%;color:#5e728e}.undo-experience{display:flex;justify-content:center;margin-top:-8px}.undo-experience button{font-size:12px;color:#7c8da6;background:transparent;border:0}.undo-experience button:hover{color:#385f9c;text-decoration:underline}
 /* A compact editorial wordmark: the W doubles as a moving path. */
-.brand{gap:11px;align-items:center;min-width:0}.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#2158dc,#4d83ee);box-shadow:0 5px 12px #2563eb20;flex:0 0 auto}.brand-mark svg{width:32px;height:32px;transition:transform .24s ease}.brand:hover .brand-mark svg{transform:translateX(1px)}.brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.brand-wordmark{font-size:25px;line-height:1.08;letter-spacing:-1.25px;font-weight:760;color:#24334f;white-space:nowrap}.brand-wordmark i{font-family:Georgia,serif;font-weight:500;font-size:.86em;letter-spacing:-.8px;color:#7794bd}.brand-wordmark>span{color:#2c5fb8}.brand-period{color:#6098f4}
+.brand{gap:11px;align-items:center;min-width:0}.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#2158dc,#4d83ee);box-shadow:0 5px 12px #2563eb20;flex:0 0 auto}.brand-mark svg{width:32px;height:32px;transition:transform .24s ease}.brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.brand-wordmark{font-size:25px;line-height:1.08;letter-spacing:-1.25px;font-weight:760;color:#24334f;white-space:nowrap}.brand-wordmark i{font-family:Georgia,serif;font-weight:500;font-size:.86em;letter-spacing:-.8px;color:#7794bd}.brand-wordmark>span{color:#2c5fb8}.brand-period{color:#6098f4}
 @media(max-width:760px){.brand{gap:8px}.brand-mark{width:34px;height:34px;border-radius:10px}.brand-mark svg{width:26px;height:26px}.brand-wordmark{font-size:20px;letter-spacing:-.8px}}@media(max-width:360px){.brand-wordmark{font-size:18px}.brand-mark{width:31px;height:31px}}
 /* A muted sea-glass badge stays distinct from the blue selected state. */
 .entry{position:relative;padding-right:27px;padding-bottom:11px}
@@ -469,4 +468,12 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
  .lesson-navigation.mobile-navigation-hidden{visibility:hidden;pointer-events:none}
 }
 @media(max-width:360px){.header-tools{gap:5px}.brand{gap:5px}.brand-mark{width:26px;height:26px}.brand-mark svg{width:20px;height:20px}.brand-wordmark{font-size:16px;letter-spacing:-.55px}}
+/* Desktop keeps a comfortable full progress card beside the word, mobile uses the dock. */
+.layout{padding-top:15px}
+.mobile-progress-dock{display:none}
+.intro{display:flex;align-items:flex-start;gap:17px}
+.intro-main{flex:1;min-width:0}
+.desktop-progress{margin-top:7px}
+@media(min-width:761px) and (max-width:980px){.intro{flex-wrap:wrap}.intro-main{flex:1 1 100%}.desktop-progress{margin-top:0;margin-left:auto}}
+@media(max-width:760px){.layout{padding-top:10px}.mobile-progress-dock{display:block}.desktop-progress{display:none}.intro{display:block}.intro-main{width:100%}}
 </style>

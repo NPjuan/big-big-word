@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
-const props=defineProps<{learned:number;reviewed:number;goal:number}>()
+import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
+const props=withDefaults(defineProps<{learned:number;reviewed:number;goal:number;mode?:'dock'|'panel'}>(),{mode:'dock'})
 const goalReached=computed(()=>props.learned>=props.goal)
 const started=computed(()=>props.learned+props.reviewed>0)
 const mood=computed(()=>goalReached.value?'celebrate':started.value?'smile':'ready')
@@ -19,6 +19,8 @@ const stage=computed(()=>{
  return stages[Math.min(4,Math.max(0,n))]!
 })
 const completionKey=computed(()=>`${props.learned}:${props.reviewed}`)
+const animate=ref(false)
+watch(completionKey,()=>{animate.value=true})
 const progressPercent=computed(()=>props.goal>0?Math.max(0,Math.min(100,props.learned/props.goal*100)):0)
 const expanded=ref(false)
 const root=ref<HTMLElement|null>(null)
@@ -26,19 +28,19 @@ const trigger=ref<HTMLButtonElement|null>(null)
 function close(restore=false){expanded.value=false;if(restore)trigger.value?.focus({preventScroll:true})}
 function outside(event:PointerEvent){if(expanded.value&&event.target instanceof Node&&!root.value?.contains(event.target))close()}
 function focusout(event:FocusEvent){if(expanded.value&&event.relatedTarget instanceof Node&&!root.value?.contains(event.relatedTarget))close()}
-onMounted(()=>document.addEventListener('pointerdown',outside))
+onMounted(()=>{if(props.mode==='dock')document.addEventListener('pointerdown',outside)})
 onBeforeUnmount(()=>document.removeEventListener('pointerdown',outside))
 </script>
 <template>
- <div ref="root" class="progress-dock" :class="mood" @keydown.esc.stop.prevent="close(true)" @focusout="focusout">
-  <button ref="trigger" type="button" class="progress-toggle" :aria-expanded="expanded" aria-controls="today-progress-details" :aria-label="`今日进度，新学 ${learned} / ${goal}，复习 ${reviewed} 个`" title="查看今日学习进度" @click="expanded=!expanded">
-   <span class="mood-face dock-mood" role="img" :aria-label="stage.label"><span :key="completionKey" class="mood-character" :class="{pop:started}" aria-hidden="true">{{stage.face}}</span></span>
+ <div ref="root" class="progress-dock" :class="[mood,mode==='panel'?'mode-panel':'mode-dock']" @keydown.esc.stop.prevent="close(true)" @focusout="focusout">
+  <button v-if="mode==='dock'" ref="trigger" type="button" class="progress-toggle" :aria-expanded="expanded" aria-controls="today-progress-details" :aria-label="`今日进度，新学 ${learned} / ${goal}，复习 ${reviewed} 个`" title="查看今日学习进度" @click="expanded=!expanded">
+   <span class="mood-face dock-mood" role="img" :aria-label="stage.label"><span :key="completionKey" class="mood-character" :class="{pop:animate&&started}" aria-hidden="true">{{stage.face}}</span></span>
    <span class="dock-caption">今日</span><span class="dock-count" aria-live="polite">{{learned}}<small>/{{goal}}</small></span>
    <span class="dock-review">复习 {{reviewed}}</span>
    <svg class="dock-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
   </button>
- <aside v-show="expanded" id="today-progress-details" class="today-card" :class="mood" role="dialog" aria-label="今日学习与复习进度">
-  <div class="today-top"><span class="today-title">今日进度</span><span class="mood-face" role="img" :aria-label="stage.label" :title="stage.label"><span :key="completionKey" class="mood-character" :class="{pop:started}" aria-hidden="true">{{stage.face}}</span></span></div>
+ <aside v-show="mode==='panel'||expanded" :id="mode==='dock'?'today-progress-details':undefined" class="today-card" :class="mood" :role="mode==='dock'?'dialog':undefined" aria-label="今日学习与复习进度">
+  <div class="today-top"><span class="today-title">今日进度</span><span class="mood-face" role="img" :aria-label="stage.label" :title="stage.label"><span :key="completionKey" class="mood-character" :class="{pop:animate&&started}" aria-hidden="true">{{stage.face}}</span></span></div>
   <div class="today-counts" aria-live="polite">
    <div class="daily-metric"><span>新学</span><strong class="daily-learning-value">{{learned}}<small> / {{goal}}</small></strong></div>
    <div class="daily-metric review"><span>复习</span><strong class="daily-review-value">{{reviewed}}<small> 个</small></strong></div>
@@ -73,4 +75,5 @@ onBeforeUnmount(()=>document.removeEventListener('pointerdown',outside))
 .mood-character.pop{animation:mood-pop .35s cubic-bezier(.2,.8,.35,1.25)}
 @keyframes mood-pop{0%{transform:scale(.8) rotate(-6deg);opacity:.75}55%{transform:scale(1.18) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.today-card,.mood-face,.daily-progress-fill{transition:none}.mood-character.pop{animation:none}}
+.mode-panel{width:214px;flex:0 0 214px;align-self:flex-start}.mode-panel .today-card{position:static;width:100%;max-width:none;box-shadow:0 5px 18px #20365b08;padding:12px 15px;gap:9px}
 </style>
