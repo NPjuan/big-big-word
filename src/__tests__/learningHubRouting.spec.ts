@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import router from '../router'
 import LearningHub from '../pages/LearningHub.vue'
@@ -129,6 +129,30 @@ describe('Learning Hub entry points', () => {
       expect(wrapper.get('.lesson-content').text()).not.toContain('\\+')
     }
     wrapper.unmount()
+  })
+
+  it('links each word to Cambridge and plays the current word, stopping on selection', async () => {
+    const speak=vi.fn(),cancel=vi.fn()
+    class MockSpeech {
+      lang='';rate=1;voice:unknown;onend:unknown;onerror:unknown
+      constructor(public text:string){}
+    }
+    vi.stubGlobal('speechSynthesis',{speak,cancel,getVoices:()=>[]})
+    vi.stubGlobal('SpeechSynthesisUtterance',MockSpeech)
+    const wrapper=mount(LearningHub,{global:{plugins:[router]}})
+    try {
+      await pickLesson(wrapper,15)
+      await wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Reconcile')!.trigger('click')
+      expect(wrapper.get('.dictionary-word').attributes('href')).toBe('https://dictionary.cambridge.org/dictionary/english/reconcile')
+      expect(wrapper.get('.dictionary-word').attributes('target')).toBe('_blank')
+      await wrapper.get('.pronunciation-button').trigger('click')
+      expect(speak).toHaveBeenCalledWith(expect.objectContaining({text:'Reconcile',lang:'en-US'}))
+      expect(wrapper.get('.pronunciation-button').attributes('aria-pressed')).toBe('true')
+      await pickLesson(wrapper,12)
+      expect(cancel).toHaveBeenCalled()
+      expect(wrapper.get('.dictionary-word').attributes('href')).toBe('https://dictionary.cambridge.org/dictionary/english/account-for')
+      expect(wrapper.get('.pronunciation-button').attributes('aria-pressed')).toBe('false')
+    }finally{wrapper.unmount();vi.unstubAllGlobals()}
   })
 
   it('shows static diagrams immediately for words that do not need clicks', async () => {

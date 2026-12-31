@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { catalog, dailyLessons, lessonTitles, lessonNumbers, wordCount, occurrences, toBlocks, type LessonWord } from '@/data/learningHub/catalog'
 import { motions } from '@/data/learningHub/motions'
 import MotionLab, { type LabKind } from '@/components/learningHub/MotionLab.vue'
@@ -11,6 +11,41 @@ const lesson=ref<number>(latestLesson)
 const lessonOptions=lessonNumbers.map(number=>({ number,title:lessonTitles[number-1]??'',date:dailyLessons.find(l=>l.lesson===number)?.date }))
 const selected=ref(catalog.find(w=>w.lesson===latestLesson)?.id ?? catalog[0]!.id)
 const active=computed(()=>catalog.find(w=>w.id===selected.value) ?? catalog[0]!)
+const dictionaryUrl=computed(()=>`https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(active.value.word.trim().toLowerCase().replace(/\s+/g,'-'))}`)
+const speaking=ref(false)
+const speechError=ref('')
+let utterance:SpeechSynthesisUtterance|null=null
+function stopPronunciation(){
+ if(utterance){
+  utterance.onend=null;utterance.onerror=null
+  utterance=null
+  window.speechSynthesis?.cancel()
+ }
+ speaking.value=false
+}
+function playPronunciation(){
+ if(speaking.value){stopPronunciation();return}
+ speechError.value=''
+ const synth=window.speechSynthesis
+ if(!synth||typeof window.SpeechSynthesisUtterance!=='function'){
+  speechError.value='此浏览器暂不支持朗读，点击单词可在剑桥词典听原声。'
+  return
+ }
+ try{
+  const speech=new window.SpeechSynthesisUtterance(active.value.word)
+  speech.lang='en-US';speech.rate=.88
+  const voices=synth.getVoices()
+  const voice=voices.find(v=>v.lang.toLowerCase()==='en-us'&&v.localService)??voices.find(v=>v.lang.toLowerCase()==='en-us')??voices.find(v=>v.lang.toLowerCase().startsWith('en'))
+  if(voice){speech.voice=voice;speech.lang=voice.lang}
+  utterance=speech;speaking.value=true
+  speech.onend=()=>{if(utterance===speech){utterance=null;speaking.value=false}}
+  speech.onerror=()=>{if(utterance===speech){utterance=null;speaking.value=false;speechError.value='朗读暂不可用，可点击单词到剑桥词典听原声。'}}
+  synth.speak(speech)
+ }catch{utterance=null;speaking.value=false;speechError.value='朗读暂不可用，可点击单词到剑桥词典听原声。'}
+}
+watch(()=>active.value.id,()=>{stopPronunciation();speechError.value=''})
+onBeforeUnmount(stopPronunciation)
+
 const groups=computed(()=>{
   const q=search.value.trim().toLowerCase()
   const pool=catalog.filter(w=>q ? [w.word,w.meaning,w.core,lessonTitles[w.lesson-1]].some(s=>s?.toLowerCase().includes(q)) : !lesson.value || w.lesson===lesson.value)
@@ -104,7 +139,9 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
         <article :key="active.id" class="word">
           <section class="intro">
             <div class="eyebrow">Lesson {{ String(active.lesson).padStart(2,'0') }} · {{ lessonTitles[active.lesson-1] }}<template v-if="active.date"> · {{ active.date }}</template></div>
-            <h2>{{ active.word }}</h2><p class="phonetic">{{ active.pronunciation }}</p>
+            <h2><a :href="dictionaryUrl" target="_blank" rel="noopener noreferrer" class="dictionary-word" :aria-label="'在剑桥词典查询 '+active.word+'（新标签页）'" title="打开剑桥词典">{{ active.word }}<svg class="dictionary-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h5v5M16 4l-7 7M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3"/></svg></a></h2>
+            <div class="pronunciation-row"><span class="phonetic">{{ active.pronunciation }}</span><button class="pronunciation-button" type="button" :aria-label="speaking?'停止播放':'播放 '+active.word+' 的发音'" :aria-pressed="speaking" :title="speaking?'停止播放':'播放浏览器英语发音'" @click="playPronunciation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><template v-if="!speaking"><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></template><template v-else><path d="M16 9h5v6h-5z"/></template></svg><span>{{speaking?'停止':'听发音'}}</span></button><a :href="dictionaryUrl" target="_blank" rel="noopener noreferrer" class="dictionary-hint">剑桥词典 ↗</a></div>
+            <p v-if="speechError" class="speech-error" role="status">{{speechError}}</p>
             <div v-if="contextWords.length>1" class="occurrences"><span>重复学习于</span><button v-for="w in contextWords" :key="w.id" class="secondary" :aria-pressed="w.id===active.id" @click="choose(w)">第 {{ w.lesson }} 期</button></div>
             <h3>{{ active.meaning }}</h3><p>{{ active.core }}</p>
           </section>
@@ -299,4 +336,6 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
 .catalog{max-height:none;overflow:visible;z-index:2}
 .catalog .entries{max-height:clamp(120px,calc(100dvh - 315px),480px);overflow:auto;min-width:0}
 @media(max-width:760px){.catalog{position:static}.catalog .entries{max-height:150px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dictionary-word{display:inline-flex;align-items:baseline;gap:9px;max-width:100%;color:inherit;text-decoration:none;overflow-wrap:anywhere}.dictionary-word:hover{color:#1d4ed8}.dictionary-arrow{width:18px;height:18px;color:#7792b5;flex-shrink:0;align-self:center;transition:color .16s;transform:translateY(1px)}.dictionary-word:hover .dictionary-arrow{color:#2563eb}
+.pronunciation-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;margin:4px 0 12px}.pronunciation-row .phonetic{margin:0;font-size:15px}.pronunciation-button{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 9px;border:1px solid #d6e3f8;border-radius:9px;background:#eff6ff;color:#2757ac;font:inherit;font-size:12px;font-weight:650;cursor:pointer}.pronunciation-button svg{width:17px;height:17px;flex-shrink:0}.pronunciation-button:hover,.pronunciation-button[aria-pressed=true]{background:#dbeafe;border-color:#aac8fc;color:#1d4ed8}.dictionary-hint{font-size:12px;color:#60799c;text-decoration:none}.dictionary-hint:hover{text-decoration:underline;color:#1d4ed8}.speech-error{font-size:12px;color:#7b5b31;margin:0 0 9px}
 </style>
