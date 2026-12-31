@@ -13,6 +13,9 @@ const baseLessonTitles = [
 type DailyWord = Pick<LessonWord, 'word' | 'pronunciation' | 'meaning' | 'core' | 'body'> & { motion: Motion }
 export interface DailyLesson { lesson: number; date: string; title: string; words: DailyWord[] }
 export const dailyLessons = dailyData as DailyLesson[]
+/* Historical dates verified against the original lessons; new dates come from sync. */
+const historicalDates = ['2026-12-17','2026-12-18','2026-12-19','2026-12-20','2026-12-21','2026-12-22','2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29'] as const
+export const lessonDates: Record<number,string> = Object.fromEntries([...historicalDates.map((date,i)=>[i+1,date]),...dailyLessons.map(l=>[l.lesson,l.date])])
 export const lessonTitles = [...baseLessonTitles, ...dailyLessons.map(l => l.title)]
 
 export interface LessonWord {

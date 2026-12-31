@@ -2,11 +2,20 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import router from '../router'
 import LearningHub from '../pages/LearningHub.vue'
-import { catalog, dailyLessons, lessonNumbers, lessonTitles, toBlocks } from '../data/learningHub/catalog'
+import LessonCalendar from '../components/learningHub/LessonCalendar.vue'
+import { catalog, dailyLessons, lessonNumbers, lessonTitles, lessonDates, toBlocks } from '../data/learningHub/catalog'
 
 const progressKey = 'english-learning-hub:experienced:v1'
 async function pickLesson(wrapper:VueWrapper, n:number) {
-  await wrapper.get('#lesson-filter').trigger('click')
+  const targetMonth=lessonDates[n]!.slice(0,7)
+  const heading=()=>wrapper.get('.calendar-toolbar strong').text()
+  const [year,month]=targetMonth.split('-').map(Number)
+  const label=`${year}年 ${month}月`
+  for(let i=0;i<120&&heading()!==label;i++){
+    const [y,m]=heading().match(/\d+/g)!.map(Number)
+    const before=y!*12+m!>year!*12+month!
+    await wrapper.get(`[aria-label="${before?'上个月':'下个月'}"]`).trigger('click')
+  }
   await wrapper.get(`[data-lesson="${n}"]`).trigger('click')
 }
 
@@ -33,7 +42,7 @@ describe('Learning Hub entry points', () => {
   it('starts at the latest dated lesson and keeps original lesson identifiers', async () => {
     localStorage.setItem(progressKey, JSON.stringify(['13-adapt']))
     const wrapper = mount(LearningHub, { global: { plugins: [router] } })
-    expect(wrapper.get('#lesson-filter').text()).toContain(`第 ${String(lessonNumbers[0]).padStart(2,'0')} 期`)
+    expect(wrapper.get('.calendar-selection').text()).toContain(`第 ${String(lessonNumbers[0]).padStart(2,'0')} 期`)
     expect(wrapper.text()).toContain(lessonTitles[lessonNumbers[0]! - 1])
     expect(wrapper.text()).toContain(`1 / ${catalog.length}`)
     expect(catalog.find(w => w.id==='13-adapt')?.word).toBe('Adapt')
@@ -103,19 +112,41 @@ describe('Learning Hub entry points', () => {
     wrapper.unmount()
   })
 
-  it('uses keyboard navigation in the course picker and clears search without losing the course', async () => {
+  it('selects a historical lesson directly by verified date and keeps global search', async () => {
     const wrapper=mount(LearningHub,{global:{plugins:[router]}})
-    await wrapper.get('#lesson-filter').trigger('keydown',{key:'ArrowDown'})
-    expect(wrapper.get('#lesson-filter').attributes('aria-expanded')).toBe('true')
-    await wrapper.get('.lesson-picker').trigger('keydown',{key:'End'})
-    expect(wrapper.get('[data-lesson="1"]').attributes('tabindex')).toBe('0')
-    await wrapper.get('[data-lesson="1"]').trigger('click')
-    expect(wrapper.get('#lesson-filter').text()).toContain('第 01 期')
+    expect(lessonDates[1]).toBe('2026-12-17')
+    expect(lessonDates[13]).toBe('2026-12-29')
+    await pickLesson(wrapper,15)
+    expect(wrapper.get('.calendar-day[data-lesson="15"]').attributes('data-date')).toBe('2026-12-31')
+    await wrapper.get('.calendar-day[data-date="2026-12-17"]').trigger('click')
+    expect(wrapper.get('.calendar-selection').text()).toContain('第 01 期')
+    expect(wrapper.get('.calendar-day[data-lesson="1"]').attributes('aria-pressed')).toBe('true')
     await wrapper.get('#word-search').setValue('zzz-not-a-word')
     expect(wrapper.text()).toContain('没有匹配的词汇')
     await wrapper.get('.search-clear').trigger('click')
-    expect(wrapper.get('#lesson-filter').text()).toContain('第 01 期')
+    expect(wrapper.get('.calendar-selection').text()).toContain('第 01 期')
     expect(wrapper.findAll('.entry')).toHaveLength(5)
+    await wrapper.get('.all-lessons').trigger('click')
+    expect(wrapper.get('.all-lessons').attributes('aria-pressed')).toBe('true')
+    expect(wrapper.findAll('.entry').length).toBeGreaterThan(5)
+    wrapper.unmount()
+  })
+
+  it('navigates between months as new daily lessons arrive', async () => {
+    const wrapper=mount(LessonCalendar,{props:{
+      modelValue:16,
+      lessons:[{number:15,title:'沟通',date:'2026-12-31'},{number:16,title:'新课程',date:'2027-01-01'}],
+      completed:[15],
+    }})
+    expect(wrapper.get('.calendar-toolbar strong').text()).toBe('2027年 1月')
+    expect(wrapper.get('[aria-label="下个月"]').attributes('disabled')).toBeDefined()
+    await wrapper.get('[aria-label="上个月"]').trigger('click')
+    expect(wrapper.get('.calendar-toolbar strong').text()).toBe('2026年 12月')
+    expect(wrapper.get('[data-date="2026-12-31"]').classes()).toContain('completed')
+    await wrapper.get('[data-date="2026-12-31"]').trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toEqual([[15]])
+    await wrapper.get('[aria-label="下个月"]').trigger('click')
+    expect(wrapper.get('[data-date="2027-01-01"]').attributes('aria-pressed')).toBe('true')
     wrapper.unmount()
   })
 
