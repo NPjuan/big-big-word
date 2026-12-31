@@ -252,9 +252,9 @@ describe('Learning Hub entry points', () => {
     const express=wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Express')!
     const assure=wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Assure')!
     const convince=wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Convince')!
-    expect(express.get('.done-corner').attributes('aria-label')).toBe('已体验')
-    expect(assure.get('.done-corner').attributes('aria-label')).toBe('已体验')
-    expect(convince.find('.done-corner').exists()).toBe(false)
+    expect(express.get('.done-badge').attributes('aria-label')).toBe('已体验')
+    expect(assure.get('.done-badge').attributes('aria-label')).toBe('已体验')
+    expect(convince.find('.done-badge').exists()).toBe(false)
     expect(express.attributes('aria-pressed')).toBe('false')
     expect(assure.attributes('aria-pressed')).toBe('true')
 

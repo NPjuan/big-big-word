@@ -168,7 +168,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
           <div class="entries">
             <button v-for="w in groups" :key="w.id" class="entry" :aria-pressed="selected===w.id || ((!lesson||Boolean(search)) && w.key===active.key)" @click="choose(w)">
               <strong>{{ w.word }}</strong><span>{{ w.meaning }}</span><small v-if="!lesson||search">第 {{ occurrences(w.key).map(o=>o.lesson).join('、') }} 期</small>
-              <span v-if="visited.includes(w.id)" class="done-corner" role="img" aria-label="已体验" title="已体验"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 6.2 2.2 2.2 4.7-5"/></svg></span>
+              <span v-if="visited.includes(w.id)" class="done-badge" role="img" aria-label="已体验" title="已体验"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 6.2 2.2 2.2 4.7-5"/></svg></span>
             </button>
           </div>
           <p v-if="!groups.length" class="muted">没有匹配的词汇，换个关键词试试。</p>
@@ -379,9 +379,10 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
 /* A compact editorial wordmark: the W doubles as a moving path. */
 .brand{gap:11px;align-items:center;min-width:0}.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#2158dc,#4d83ee);box-shadow:0 5px 12px #2563eb20;flex:0 0 auto}.brand-mark svg{width:32px;height:32px;transition:transform .24s ease}.brand:hover .brand-mark svg{transform:translateX(1px)}.brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.brand-wordmark{font-size:25px;line-height:1.08;letter-spacing:-1.25px;font-weight:760;color:#24334f;white-space:nowrap}.brand-wordmark i{font-family:Georgia,serif;font-weight:500;font-size:.86em;letter-spacing:-.8px;color:#7794bd}.brand-wordmark>span{color:#2c5fb8}.brand-period{color:#6098f4}.brand-caption{color:#8c9eb7;font-size:9px;font-weight:700;letter-spacing:.17em;line-height:1.1}
 @media(max-width:760px){.brand{gap:8px}.brand-mark{width:34px;height:34px;border-radius:10px}.brand-mark svg{width:26px;height:26px}.brand-wordmark{font-size:20px;letter-spacing:-.8px}.brand-caption{font-size:8px;letter-spacing:.13em}}@media(max-width:360px){.brand-wordmark{font-size:18px}.brand-caption{font-size:7px}.brand-mark{width:31px;height:31px}}
-/* Completion is a quiet folded corner; selection stays a separate blue tint. */
-.entry{position:relative;padding-right:17px;padding-bottom:11px}
-.entry .done-corner{position:absolute;right:0;bottom:0;width:25px;height:25px;background:#249b64;color:white;clip-path:polygon(100% 0,100% 100%,0 100%);border-bottom-right-radius:11px;pointer-events:none}
-.done-corner svg{position:absolute;width:12px;height:12px;right:2px;bottom:2px;color:#fff}
-@media(max-width:760px){.entry{padding-right:17px;padding-bottom:11px}.entry .done-corner{width:23px;height:23px}}
+/* A muted sea-glass badge stays distinct from the blue selected state. */
+.entry{position:relative;padding-right:27px;padding-bottom:11px}
+.entry .done-badge,.entry[aria-pressed=true] .done-badge{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#e4f0ef;border:1px solid #cadfdd;color:#4d7977;pointer-events:none}
+.done-badge svg{width:12px;height:12px;color:inherit}
+.entry[aria-pressed=true] .done-badge{background:#dfeeed;border-color:#c5dcd9}
+@media(max-width:760px){.entry{padding-right:25px;padding-bottom:11px}.entry .done-badge{right:5px;bottom:5px;width:20px;height:20px}}
 </style>
