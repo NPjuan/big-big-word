@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import router from '../router'
 import LearningHub from '../pages/LearningHub.vue'
+import { inlineTokens } from '../data/learningHub/content'
 import LessonCalendar from '../components/learningHub/LessonCalendar.vue'
 import { catalog, dailyLessons, lessonNumbers, lessonTitles, lessonDates, toBlocks } from '../data/learningHub/catalog'
 
@@ -150,15 +151,23 @@ describe('Learning Hub entry points', () => {
     wrapper.unmount()
   })
 
-  it('renders escaped plus signs in etymology as literal plus signs', async () => {
-    expect(toBlocks('## \\+')).toEqual([{kind:'heading',text:'+'}])
+  it('renders all root formula diagrams and basic markdown safely', async () => {
+    expect(inlineTokens('\\+ **bold** and *italic*')).toEqual([
+      {kind:'text',text:'+'},{kind:'text',text:' '},{kind:'strong',text:'bold'},{kind:'text',text:' and '},{kind:'em',text:'italic'}
+    ])
+    expect(toBlocks('- first\n- second')).toEqual([{kind:'list',ordered:false,items:['first','second']}])
     const wrapper=mount(LearningHub,{global:{plugins:[router]}})
     await pickLesson(wrapper,15)
     for(const word of ['Express','Convince','Reconcile']){
       await wrapper.findAll('.entry').find(el=>el.get('strong').text()===word)!.trigger('click')
-      expect(wrapper.findAll('.lesson-content h4').some(el=>el.text()==='+')).toBe(true)
+      expect(wrapper.get('.root-formula').findAll('.root-part')).toHaveLength(2)
+      expect(wrapper.get('.root-plus').text()).toBe('+')
+      expect(wrapper.get('.root-formula figcaption').text()).toContain(word)
       expect(wrapper.get('.lesson-content').text()).not.toContain('\\+')
     }
+    expect(catalog.every(w=>!/(Current (?:value|selection) unavailable|> \*\*Slider\*\*)/.test(w.body))).toBe(true)
+    expect(catalog.find(w=>w.id==='01-assume')?.word).toBe('Assume')
+    expect(catalog.find(w=>w.id==='15-reconcile')?.word).toBe('Reconcile')
     wrapper.unmount()
   })
 

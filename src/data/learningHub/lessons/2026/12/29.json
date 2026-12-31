@@ -1,0 +1,43 @@
+{
+  "lesson": 13,
+  "date": "2026-12-29",
+  "title": "适应、应对与自我成长",
+  "source": "supplement",
+  "words": [
+    {
+      "word": "Adapt",
+      "pronunciation": "/əˈdæpt/ · verb 动词",
+      "meaning": "适应；使适应",
+      "core": "环境变了，原来的做法不再合适，于是主动改变做法。",
+      "body": "**补充教学：工作中的变化**\n\nWe adapted the form for smaller screens.\n\n我们改造了表单，使其适合较小的屏幕。\n\n**场景二：新环境**\n\nIt takes time to adapt to a new environment.\n\n适应新的环境需要时间。\n\n**常用搭配：** adapt to change（适应变化）、adapt something for a new purpose（改造以适合新用途）。\n\n**辨析：** Adapt 强调适合新的环境；adjust 常强调调节细节，两者有时重叠。"
+    },
+    {
+      "word": "Cope",
+      "pronunciation": "/koʊp/ · verb 动词",
+      "meaning": "应对；设法处理",
+      "core": "即使困难仍然存在，仍想办法维持运转。",
+      "body": "**补充教学：工作压力**\n\nI try to cope with a heavy workload by breaking it into smaller tasks.\n\n我通过拆分任务来应对繁重的工作。\n\n**生活场景**\n\nShe's learning to cope with uncertainty.\n\n她正在学习应对不确定性。\n\n**常用搭配：** cope with stress（应对压力）、cope with change（应对变化）。\n\n**辨析：** Cope 不一定消除困难；overcome 强调最终克服障碍。"
+    },
+    {
+      "word": "Resilient",
+      "pronunciation": "/rɪˈzɪliənt/ · adjective 形容词",
+      "meaning": "有韧性的；恢复能力强的",
+      "core": "受到冲击时可能发生变化，却能够重新恢复，而不是永远不受影响。",
+      "body": "**补充教学：遇到挫折**\n\nShe remained resilient after a setback.\n\n遭遇挫折后，她仍然有很强的恢复力。\n\n**技术场景**\n\nA resilient system can recover from temporary failures.\n\n有韧性的系统能够从暂时的故障中恢复。\n\n**常用搭配：** resilient to shocks（能抵御并从冲击中恢复）、build resilience（培养韧性）。\n\n**辨析：** Strong 强调力量；resilient 强调受压后恢复的能力。"
+    },
+    {
+      "word": "Tolerate",
+      "pronunciation": "/ˈtɑːləreɪt/ · verb 动词",
+      "meaning": "容忍；耐受",
+      "core": "虽然不喜欢或不舒服，仍然允许它存在或承受它。",
+      "body": "**补充教学：生活中的噪音**\n\nI can tolerate some noise, but I prefer silence.\n\n我能忍受一些噪音，但更喜欢安静。\n\n**技术场景**\n\nThe application can tolerate occasional network delays.\n\n这个应用能耐受偶尔的网络延迟。\n\n**常用搭配：** tolerate noise（忍受噪声）、tolerate criticism（容忍批评）。\n\n**辨析：** Tolerate 并不等于 like 或 embrace。"
+    },
+    {
+      "word": "Embrace",
+      "pronunciation": "/ɪmˈbreɪs/ · verb 动词",
+      "meaning": "拥抱；欣然接受",
+      "core": "不是被动忍受，而是主动接纳一个人、一种想法或新的变化。",
+      "body": "**补充教学：学习新事物**\n\nWe should embrace opportunities to learn.\n\n我们应该欣然接受学习的机会。\n\n**生活场景**\n\nShe embraced a new way of working.\n\n她主动接纳了一种新的工作方式。\n\n**常用搭配：** embrace change（拥抱变化）、embrace new ideas（欣然接受新想法）。\n\n**辨析：** Accept 可以只是接受事实；embrace 往往具有更积极的主动性。"
+    }
+  ]
+}

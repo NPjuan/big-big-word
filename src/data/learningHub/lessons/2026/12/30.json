@@ -1,0 +1,145 @@
+{
+  "lesson": 14,
+  "date": "2026-12-30",
+  "title": "判断、决策与行动",
+  "source": "daily",
+  "words": [
+    {
+      "word": "Identify",
+      "pronunciation": "/aɪˈdentɪfaɪ/ · verb 动词",
+      "meaning": "识别；确认；找出",
+      "core": "从众多可能性中，明确某个事物究竟是什么。",
+      "body": "**场景一：工作中排查问题**\n\nWe need to identify the root cause of the problem.\n\n我们需要找出问题的根本原因。\n\n**场景二：认识自己的不足**\n\nI'm trying to identify my weaknesses in English.\n\n我正在尝试找出自己英语学习中的薄弱环节。\n\n**词根词源**\n\n经法语 *identifier* 而来，与拉丁语 *idem*（相同的）有关。可以通过 identity（身份、同一性）建立记忆联系。\n\n**常用搭配：** identify a problem、identify a risk、identify the cause、identify with someone（对某人产生认同感）。\n\n| 关联词 | 语义区别 |\n|--------|--------|\n| Recognize | 认出原本熟悉的事物 |\n| Detect | 察觉原本不明显的事物 |\n| Identify | 明确它究竟是什么 |\n| Misidentify（反义） | 错误识别 |",
+      "motion": {
+        "mode": "cards",
+        "prompt": "一个表单提交失败，先找出究竟是哪里出了问题。",
+        "action": "检查三个字段",
+        "frames": [
+          [
+            "Name：？",
+            "Email：？",
+            "Company：？"
+          ],
+          [
+            "Name：正常",
+            "Email：格式错误",
+            "Company：正常"
+          ],
+          [
+            "已明确：Email 格式错误",
+            "问题已被识别"
+          ]
+        ],
+        "insight": "Identify 是从多个可能性中明确目标究竟是什么。"
+      }
+    },
+    {
+      "word": "Anticipate",
+      "pronunciation": "/ænˈtɪsɪpeɪt/ · verb 动词",
+      "meaning": "预料；预判；提前准备",
+      "core": "在事情真正发生之前，思维已经走在了前面。",
+      "body": "**场景一：项目管理**\n\nWe should anticipate potential delays before launching the project.\n\n我们应该在项目启动前预判可能出现的延误。\n\n**场景二：日常生活**\n\nI anticipated heavy traffic, so I left home early.\n\n我预料到交通会很拥堵，所以提前出门了。\n\n**词根词源**\n\n源自拉丁语 *anticipare*：\n\n- anti-：在前，源于表示“之前”的 ante。\n- cip-：与 capere（拿取）有关。\n\n字面意象是“提前拿到”，引申为提前预料。\n\n**常用搭配：** anticipate problems、anticipate demand、anticipate changes、anticipate difficulties。\n\n| 关联词 | 语义区别 |\n|--------|--------|\n| Expect | 认为某件事会发生 |\n| Predict | 根据线索预测结果 |\n| Anticipate | 提前预料，常伴随心理或行动准备 |\n| React（语义对照） | 事情发生后才作出反应 |",
+      "motion": {
+        "mode": "path",
+        "prompt": "天气预报说下午会下雨，你准备出门。",
+        "action": "推进时间",
+        "frames": [
+          [
+            "现在：晴天",
+            "预报：下午有雨"
+          ],
+          [
+            "雨还没下",
+            "提前把雨伞放进包里"
+          ],
+          [
+            "开始下雨",
+            "已有雨伞，从容应对"
+          ]
+        ],
+        "insight": "Anticipate 是在事情发生之前预料它，常伴随准备。"
+      }
+    },
+    {
+      "word": "Weigh",
+      "pronunciation": "/weɪ/ · verb 动词",
+      "meaning": "称重；权衡；衡量",
+      "core": "衡量重量，也可以衡量不同选择的重要程度。",
+      "body": "**场景一：考虑换工作**\n\nI'm weighing the pros and cons of changing jobs.\n\n我正在权衡换工作的利弊。\n\n**场景二：购买电子产品**\n\nYou should weigh the benefits against the cost.\n\n你应该权衡收益与成本。\n\n**词根词源**\n\n源自古英语 *wegan*，具有搬运、称重等含义，与 weight（重量）同源。\n\n**常用搭配：** weigh your options、weigh the pros and cons、weigh A against B、weigh heavily on someone's mind（使某人心事重重）。\n\n| 关联词 | 语义区别 |\n|--------|--------|\n| Consider | 将某件事纳入考虑 |\n| Evaluate | 根据标准进行评估 |\n| Weigh | 比较不同因素的分量 |\n| Disregard（语义对照） | 不予考虑、忽视 |",
+      "motion": {
+        "mode": "bars",
+        "prompt": "两个工作机会各有优点，想清楚你最看重什么。",
+        "action": "比较两项分量",
+        "frames": [
+          [
+            "薪资吸引力:85",
+            "时间自由:35"
+          ],
+          [
+            "薪资权重:55",
+            "时间自由权重:90"
+          ],
+          [
+            "方案 A 综合:65",
+            "方案 B 综合:78"
+          ]
+        ],
+        "insight": "Weigh 把各种因素放到一起比较分量；并不是单看一个指标。"
+      }
+    },
+    {
+      "word": "Commit",
+      "pronunciation": "/kəˈmɪt/ · verb 动词",
+      "meaning": "承诺；投入；承担责任",
+      "core": "把自己、时间或资源投入某件事，并承担相应责任。",
+      "body": "**场景一：英语学习**\n\nI've committed to learning five new words every day.\n\n我已经决定坚持每天学习五个新单词。\n\n**场景二：工作安排**\n\nI can't commit to that deadline yet.\n\n我暂时还不能承诺在那个截止日期前完成。\n\n**词根词源**\n\n源自拉丁语 *committere*：\n\ncom-（共同、一起）+ mittere（发送、放置）。\n\n由交付、托付等含义逐渐发展出承诺、投入等现代用法。\n\n**常用搭配：** commit to doing something、commit time and resources、fully committed、commit a crime（犯罪）。\n\n注意：commit to 中的 to 是介词，后面接名词或动名词。\n\n| 关联词 | 语义区别 |\n|--------|--------|\n| Promise | 作出口头或书面承诺 |\n| Decide | 作出决定 |\n| Commit | 作出承诺并承担责任 |\n| Withdraw（语义对照） | 撤回、退出 |",
+      "motion": {
+        "mode": "stack",
+        "prompt": "你想学英语，但目前只是想一想。",
+        "action": "作出实际承诺",
+        "frames": [
+          [
+            "我想学英语",
+            "计划未确定"
+          ],
+          [
+            "每天留出15分钟",
+            "接受这项时间投入"
+          ],
+          [
+            "固定练习时间",
+            "我承诺坚持执行"
+          ]
+        ],
+        "insight": "Commit 是从意愿走向承诺，并愿意为行动承担责任。"
+      }
+    },
+    {
+      "word": "Implement",
+      "pronunciation": "/ˈɪmplɪment/ · verb 动词",
+      "meaning": "落实；实施；实现",
+      "core": "将抽象的想法、方案或计划转化为实际运行的事物。",
+      "body": "**场景一：软件开发**\n\nWe need to implement the new interactive learning feature.\n\n我们需要实现新的互动学习功能。\n\n**场景二：改善生活习惯**\n\nIt's easy to make a plan, but difficult to implement it consistently.\n\n制定计划很容易，但持续落实却很难。\n\n**词根词源**\n\n经名词 implement（工具、器具）发展出动词用法，其更早的词源与拉丁语 *implere*（填满、完成）有关。\n\n同源联想：complete、complement 中也存在与“填满、完成”相关的词源联系。\n\n**常用搭配：** implement a plan、implement a strategy、implement a policy、implement a feature。\n\n| 关联词 | 语义区别 |\n|--------|--------|\n| Design | 设计事物应该是什么样 |\n| Execute | 执行具体任务或指令 |\n| Implement | 将方案落实为实际运行的事物 |\n| Abandon（语义对照） | 放弃、不再实施 |",
+      "motion": {
+        "mode": "path",
+        "prompt": "设计稿已经画好，一个实际功能还没有运行。",
+        "action": "完成开发步骤",
+        "frames": [
+          [
+            "设计：已完成",
+            "代码：未完成"
+          ],
+          [
+            "编写功能",
+            "运行测试"
+          ],
+          [
+            "功能可运行",
+            "方案已变成现实"
+          ]
+        ],
+        "insight": "Implement 关注将方案实际落实，而不是停留在设计阶段。"
+      }
+    }
+  ]
+}

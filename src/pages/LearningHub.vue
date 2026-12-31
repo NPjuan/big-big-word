@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { catalog, lessonDates, lessonTitles, lessonNumbers, wordCount, occurrences, toBlocks, type LessonWord } from '@/data/learningHub/catalog'
+import { catalog, lessonDates, lessonTitles, lessonNumbers, wordCount, occurrences, type LessonWord } from '@/data/learningHub/catalog'
 import { motions } from '@/data/learningHub/motions'
 import MotionLab, { type LabKind } from '@/components/learningHub/MotionLab.vue'
 import LessonCalendar from '@/components/learningHub/LessonCalendar.vue'
+import LessonBody from '@/components/learningHub/LessonBody.vue'
 
 const search=ref('')
 const latestLesson=lessonNumbers[0] ?? 1
@@ -72,7 +73,6 @@ const pictureFrames=computed(()=>{const frames=scene.value?.frames??[];return fr
 const frame=ref(0)
 const currentFrame=computed(()=>scene.value?.frames[frame.value]??[])
 const complete=computed(()=>!!scene.value && frame.value>=scene.value.frames.length-1)
-const blocks=computed(()=>toBlocks(active.value.body))
 const phone=ref(false),stacked=ref(false),gap=ref(8),wizard=ref(false),step=ref(0)
 const fields=['Name','Email','Company']
 function reset(){labReset.value++;phone.value=false;stacked.value=false;gap.value=8;wizard.value=false;step.value=0;frame.value=0}
@@ -234,11 +234,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
           <section class="card lesson-content">
             <span class="eyebrow">SCENES &amp; USAGE</span><h3>场景、词源、搭配与辨析</h3>
             <p class="small">{{ active.date?'每日课程教学正文已同步，词义图解与互动为网站重制。':active.supplement?'第 13 期原卡片全文暂未恢复；以下为补充教学。':'从历史课程恢复的可用内容；原交互图和可能缺失的段落未导入。' }}</p>
-            <template v-for="(b,i) in blocks" :key="i">
-              <h4 v-if="b.kind==='heading'">{{ b.text }}</h4>
-              <div v-else-if="b.kind==='table'" class="table-scroll"><table><tbody><tr v-for="(row,j) in b.rows" :key="j"><template v-for="(c,k) in row" :key="k"><th v-if="j===0" scope="col">{{ c }}</th><td v-else>{{ c }}</td></template></tr></tbody></table></div>
-              <p v-else>{{ b.text }}</p>
-            </template>
+            <LessonBody :body="active.body"/>
           </section>
           <section class="card"><span class="eyebrow">ACTIVE RECALL</span><h3>试着用自己的话回忆词义</h3><p>{{ active.word }} 的核心感觉是什么？</p><button class="secondary recall" :aria-expanded="recall" @click="recall=!recall">{{ recall?'隐藏答案':'看看答案' }}</button><p v-if="recall" class="feedback">{{ active.core }}</p></section>
           <div class="lesson-navigation"><button class="secondary" :disabled="lessonWords[0]?.id===active.id" @click="move(-1)">上一个词</button><button class="primary" :aria-pressed="visited.includes(active.id)" @click="mark">{{ visited.includes(active.id)?'✓ 已体验 · 撤销':'标记已体验' }}</button><button class="secondary" :disabled="lessonWords[lessonWords.length-1]?.id===active.id" @click="move(1)">下一个词</button></div>

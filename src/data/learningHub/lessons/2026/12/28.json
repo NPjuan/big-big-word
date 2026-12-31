@@ -1,0 +1,43 @@
+{
+  "lesson": 12,
+  "date": "2026-12-28",
+  "title": "逻辑、条件与因果关系",
+  "source": "historical",
+  "words": [
+    {
+      "word": "Account for",
+      "pronunciation": "/əˈkaʊnt fɔːr/ · phrasal verb 短语动词 · B2",
+      "meaning": "解释、说明……的原因；占据一定比例",
+      "core": "让一个原本不清楚的现象或数量变得有据可循。",
+      "body": "*To explain the reason for something or make up a particular part of a total.*\n\n两个主要含义：解释某个现象，以及说明某个部分占整体的比例。\n\n**场景一：解释异常现象**\n\n你的电脑最近运行得特别慢，你发现后台有大量程序同时运行。\n\nThe background programs may account for the slow performance.\n\n后台程序可能是运行速度缓慢的原因。\n\n**场景二：分析生活开支**\n\n你整理每个月的账单，发现房租占据了收入的很大一部分。\n\nRent accounts for nearly 40% of my monthly income.\n\n房租占我每月收入的近40%。\n\n**词根词源**\n\nAccount 经古法语 *aconter*，可追溯到拉丁语 *computare*（计算、核算）。\n\n- com-：一起。\n- putare：计算、估算、考虑。\n\nAccount 的历史语义与计算、记录和说明有关。从核算账目，到解释事情的来龙去脉，形成了相关的现代含义。\n\n同源词：count（计数）、compute（计算）、accountant（会计师）、accountability（问责、责任）。\n\n**常用搭配：** account for the difference（解释差异）、account for the increase（解释增长原因）、account for a large proportion（占很大比例）、account for 30%（占30%）。\n\n| 相关词 | 语义区别 |\n|--------|--------|\n| Explain | 广义上的解释、说明 |\n| Account for | 解释某个现象为什么存在 |\n| Make up | 构成整体的一部分 |\n| Justify | 提供理由，证明行为合理 |\n| Leave unexplained | 未能解释 |\n| Remain unaccounted for | 仍未得到说明或核实 |\n\n后两项是语境中的相反表达，并非严格的单词反义词。\n\n**特别注意：**\n\nHow do you account for this difference?\n\n你如何解释这个差异？\n\nTake something into account 则表示「将某个因素考虑在内」，不要与 account for 混淆。"
+    },
+    {
+      "word": "Attribute",
+      "pronunciation": "动词 /əˈtrɪbjuːt/ · 名词 /ˈætrɪbjuːt/ · B2–C1",
+      "meaning": "归因于、认为……是由……造成的；属性、特征",
+      "core": "将某个已经发生的结果，与一个被认为是其来源的因素连接起来。",
+      "body": "*To regard something as being caused by a particular person or thing.*\n\n从已经出现的结果出发，向后追溯它可能产生的原因。\n\n**场景一：解释学习进步**\n\n你的英语阅读能力明显提高，你认为这主要得益于每天持续阅读。\n\nI attribute my improvement to consistent reading practice.\n\n我将自己的进步归功于持续稳定的阅读练习。\n\n**场景二：分析身体疲劳**\n\n你最近经常感觉疲惫，认为可能是睡眠不足导致的。\n\nShe attributes her fatigue to a lack of sleep.\n\n她认为自己的疲劳是睡眠不足造成的。\n\n注意：attribute 表达的是一种归因判断，并不代表因果关系已经得到证实。\n\n**词根词源**\n\n源自拉丁语 *attribuere*。\n\n- at-：ad- 的变体，表示朝向、给予。\n- tribuere：分配、给予、授予。\n\n原始意象是将某个事物分配给某个人或某个来源，后来引申为归属和归因。\n\n同源词：\n\n| 单词 | 构词意象 |\n|--------|--------|\n| Contribute | 共同给予、贡献 |\n| Distribute | 向不同方向分配 |\n| Redistribute | 重新分配 |\n| Attribution | 归因、归属 |\n\n**常用搭配：** attribute A to B（将A归因于B）、attribute success to hard work（将成功归功于努力）、be attributed to（被归因于）、personal attributes（个人特质）。\n\n| 相关词 | 语义区别 |\n|--------|--------|\n| Attribute | 判断某个结果来自某个原因 |\n| Credit | 将积极成果归功于某人或某事 |\n| Blame | 将负面结果归咎于某人或某事 |\n| Ascribe | 归因于，语气较正式 |\n| Misattribute | 错误归因 |\n| Dissociate | 将两个事物的关联分离 |\n\n### 复习：Attribute 与 Infer\n\nI **infer** that he is tired from his behavior.\n\n我根据他的行为推断他很疲惫。\n\nI **attribute** his tiredness to a lack of sleep.\n\n我将他的疲惫归因于睡眠不足。\n\nInfer 是推导结论，attribute 是判断结论背后的原因。"
+    },
+    {
+      "word": "Contribute",
+      "pronunciation": "/kənˈtrɪbjuːt/ · verb 动词 · B1–B2",
+      "meaning": "贡献、捐助、促成、成为原因之一",
+      "core": "将自己的一部分力量、资源或影响加入整体，使最终结果得以形成。",
+      "body": "*To give something or play a part in producing a result.*\n\n### 体验 Contribute 的核心含义\n\n假设以下四个因素共同影响英语学习成果，勾选不同因素，感受每一部分的贡献。\n\n这是语义示意，并非实际学习效果的量化模型。每一个因素都可以 contribute to the result。\n\n**场景一：团队合作**\n\n一个项目顺利完成，每位团队成员都提供了不同的技能和帮助。\n\nEveryone contributed to the success of the project.\n\n每个人都为项目的成功作出了贡献。\n\n**场景二：分析负面结果**\n\n一个人长期缺乏运动、睡眠不足，同时承受较大的工作压力。\n\nSeveral factors may contribute to poor health.\n\n多种因素可能共同导致健康状况不佳。\n\nContribute 不一定是积极的，也可以表示促成负面结果。\n\n**词根词源**\n\n源自拉丁语 *contribuere*。\n\n- con-：一起、共同。\n- tribuere：给予、分配。\n\n与刚刚学习的 attribute 具有相同的历史词根。\n\nAttribute 是将结果归属给某个原因，而 contribute 是向最终结果提供一部分力量。\n\n**常用搭配：** contribute to success（促成成功）、contribute to a problem（成为问题的成因之一）、contribute ideas（贡献想法）、make a contribution（作出贡献）、contributing factor（促成因素）。\n\n| 相关词 | 语义区别 |\n|--------|--------|\n| Donate | 捐赠金钱、物品等 |\n| Support | 提供支持 |\n| Contribute | 为整体结果提供部分力量 |\n| Cause | 导致某个结果，不一定强调部分作用 |\n| Hinder | 阻碍事情的发展 |\n| Undermine | 逐渐削弱某个事物的基础 |\n\n### Cause、Trigger 与 Contribute\n\n**Cause** — 导致结果。\n\n**Trigger** — 启动某个反应。\n\n**Contribute** — 成为形成结果的部分因素。"
+    },
+    {
+      "word": "Determine",
+      "pronunciation": "/dɪˈtɜːrmɪn/ · verb 动词 · B2",
+      "meaning": "决定、确定、查明",
+      "core": "将原本开放、不确定的可能性收束为一个明确的结果。",
+      "body": "*To establish something clearly or decide what the outcome will be.*\n\n从多种可能性中确定结果，或者通过某个因素决定结果。\n\n**场景一：调查故障原因**\n\n你的手机突然无法充电，你需要检查充电线、电池和充电接口。\n\nWe need to determine what caused the problem.\n\n我们需要查明是什么导致了这个问题。\n\n**场景二：决定长期成果**\n\n一个人的学习成果不仅取决于学习时间，也受到方法和习惯的影响。\n\nYour habits can largely determine your long-term progress.\n\n你的习惯可以在很大程度上决定你的长期进步。\n\n**词根词源**\n\n经古法语可追溯到拉丁语 *determinare*，表示限定、划定边界。\n\n- de-：在这里具有加强或彻底完成的意味。\n- terminare：划定界限。\n- terminus：边界、终点。\n\n原始意象是为事物划定边界，使其变得明确。\n\n同源词：\n\n| 单词 | 含义 |\n|--------|--------|\n| Term | 期限、术语 |\n| Terminal | 终点的、终端 |\n| Terminate | 终止 |\n| Determination | 决心、确定 |\n| Indeterminate | 不确定的 |\n\n**常用搭配：** determine the cause（确定原因）、determine the outcome（决定结果）、determine whether（确定是否……）、determining factor（决定性因素）、be determined to do（下定决心做某事）。\n\n| 相关词 | 语义区别 |\n|--------|--------|\n| Decide | 作出选择或决定 |\n| Determine | 确定事实，或者决定结果 |\n| Establish | 通过证据确立事实 |\n| Influence | 产生影响，但不一定决定结果 |\n| Guess | 在信息不足时猜测 |\n| Leave unresolved | 使问题仍未得到解决 |\n\n### Influence 与 Determine\n\nYour environment **influences** your behavior.\n\n你的环境会影响你的行为。\n\nYour behavior helps **determine** your results.\n\n你的行为有助于决定你的结果。\n\nDetermine 通常比 influence 表达更强的决定作用，但不一定意味着只有一个决定因素。"
+    },
+    {
+      "word": "Correspond",
+      "pronunciation": "/ˌkɔːrəˈspɑːnd/ · verb 动词 · B2",
+      "meaning": "相对应、相符合；通信、交换信件",
+      "core": "两个独立存在的事物之间，具有能够相互匹配的关系。",
+      "body": "*To match, agree with or have a related position or meaning.*\n\nJanuary corresponds to 1. February corresponds to 2. 两组事物之间建立对应关系。\n\n**场景一：阅读产品说明书**\n\n你正在组装家具，需要确认说明书中的编号与实际零件是否一致。\n\nEach number corresponds to a specific part.\n\n每个编号都对应一个特定的零件。\n\n**场景二：核对实际情况**\n\n你在网上订购了一件商品，但收到后发现实物与商品描述并不一致。\n\nThe actual product doesn't correspond to the description.\n\n实际商品与描述不相符。\n\n**词根词源**\n\n经法语可追溯到中世纪拉丁语 *correspondere*。\n\n- cor-：con- 的变体，表示共同、相互。\n- respondere：回应、回答。\n\n原始意象是相互回应，进而发展出相互符合、相互对应的含义。\n\n同源词：respond（回应）、response（反应）、correspondence（对应关系、通信）、corresponding（相应的）。\n\n**常用搭配：** correspond to（对应于）、correspond with（与……相符、与某人通信）、corresponding values（对应数值）、corresponding changes（相应的变化）。\n\n| 相关词 | 语义区别 |\n|--------|--------|\n| Match | 匹配、相配 |\n| Correspond | 在含义、位置或关系上相对应 |\n| Align | 在方向、目标或标准上保持一致 |\n| Coincide | 在时间、位置或观点上重合 |\n| Differ | 存在差异 |\n| Contradict | 相互矛盾 |\n| Mismatch | 不匹配 |\n\n### Correspond 与 Correlate 的区别\n\nThe numbers correspond to different categories.\n\n这些数字分别对应不同的类别。\n\nExercise frequency may correlate with sleep quality.\n\n运动频率可能与睡眠质量存在相关性。\n\nCorrespond 强调对应关系，correlate 强调两个变量之间的相关关系。两者都不必然意味着因果关系。"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "lesson": 15,
+  "date": "2026-12-31",
+  "title": "沟通、理解与建立共识",
+  "source": "daily",
+  "words": [
+    {
+      "word": "Express",
+      "pronunciation": "/ɪkˈspres/ · verb / adjective · 动词 / 形容词",
+      "meaning": "表达；表现；明确的；快速的",
+      "core": "将原本存在于内部的东西释放到外部。",
+      "body": "**场景一：工作会议**\n\nI find it difficult to express my ideas clearly in English.\n\n我发现自己很难用英语清楚地表达想法。\n\n**场景二：人际关系**\n\nYou should feel free to express your emotions.\n\n你应该能够自由地表达自己的情绪。\n\n**词根词源**\n\n源自拉丁语 *exprimere*，其过去分词形式为 *expressus*。\n\n# ex-\n\n向外\n\n## \\+\n\n# premere\n\n挤压\n\nPress out → Express\n\n向外挤出，引申为表达内在的思想和感受。\n\n同源词：press（按压）、impress（留下印象）、compress（压缩）、suppress（压制）。\n\n**常用搭配：** express an opinion、express concern、express gratitude、express yourself。\n\n| 关联词 | 核心区别 |\n|--------|--------|\n| Say | 说出具体的话 |\n| Convey（旧词） | 将信息传递给别人 |\n| Express | 将内在思想或情感表达出来 |\n| Suppress（反义） | 压制，使其无法表现出来 |",
+      "motion": {
+        "mode": "flow",
+        "prompt": "你脑海中有个想法，但同事还不知道。",
+        "action": "把想法说出来",
+        "frames": [
+          [
+            "内心：我担心延期",
+            "同事：未知"
+          ],
+          [
+            "说出：I’m concerned about the deadline.",
+            "同事听到了你的想法"
+          ]
+        ],
+        "insight": "Express 强调让内部的思想或情绪表现到外部。",
+        "presentation": "static"
+      }
+    },
+    {
+      "word": "Assure",
+      "pronunciation": "/əˈʃʊr/ · verb 动词",
+      "meaning": "向某人保证；使安心",
+      "core": "将一个人从不确定、不安的状态带到安心的状态。",
+      "body": "**场景一：向客户保证**\n\nI can assure you that your personal information is safe.\n\n我可以向你保证，你的个人信息是安全的。\n\n**场景二：安慰朋友**\n\nShe assured me that I had made the right decision.\n\n她向我保证，我作出了正确的决定。\n\n**词根词源**\n\n经古法语 *asseurer* 进入英语，与拉丁语 *securus*（安全的、无忧虑的）有关。\n\n其中 a- 源于 ad-，具有使某种状态形成的含义；sure 表示确定的。\n\n同源联想：sure、secure、security、reassure。\n\n**常用搭配：** assure someone that...、assure someone of something、rest assured（尽管放心）。\n\n| 关联词 | 核心区别 |\n|--------|--------|\n| Assure | 让某个人放心 |\n| Ensure | 确保某个结果实现 |\n| Insure | 为某物投保 |\n| Unsettle（语义反义） | 使某人感到不安 |\n\n记住三个非常实用的表达：\n\n- Assure the customer. 让客户放心。\n- Ensure product quality. 确保产品质量。\n- Insure the car. 为汽车投保。",
+      "motion": {
+        "mode": "bars",
+        "prompt": "客户因为担心数据丢失而犹豫。",
+        "action": "解释备份与保障",
+        "frames": [
+          [
+            "担忧:85",
+            "安心:15"
+          ],
+          [
+            "担忧:45",
+            "安心:55"
+          ],
+          [
+            "担忧:20",
+            "安心:80"
+          ]
+        ],
+        "insight": "Assure 的重点是减轻人的疑虑，让对方放心；数值仅作示意。"
+      }
+    },
+    {
+      "word": "Convince",
+      "pronunciation": "/kənˈvɪns/ · verb 动词",
+      "meaning": "使相信；说服",
+      "core": "通过理由、证据或解释，克服对方认知上的抵抗。",
+      "body": "**场景一：提出设计方案**\n\nI need to convince my team that this design is more user-friendly.\n\n我需要让团队相信这个设计对用户更加友好。\n\n**场景二：改变自己的看法**\n\nThe results convinced me that regular exercise was worth the effort.\n\n结果让我相信，坚持锻炼是值得付出努力的。\n\n**词根词源**\n\n源自拉丁语 *convincere*。\n\n# con-\n\n加强语气、彻底\n\n## \\+\n\n# vincere\n\n征服、战胜\n\nOvercome doubt → Convince\n\n从战胜、驳倒，引申为使人信服。\n\n同源词：victory（胜利）、invincible（不可战胜的）。\n\n**常用搭配：** convince someone that...、convince someone to do something、be convinced of、convincing evidence。\n\n| 关联词 | 核心区别 |\n|--------|--------|\n| Persuade | 常强调说服别人采取行动 |\n| Convince | 常强调改变别人的认知或信念 |\n| Assure | 消除别人的担忧 |\n| Dissuade（语义反义） | 劝阻别人采取某种行动 |\n\nConvince 和 persuade 在现代英语中存在一定的用法重叠，不是绝对区分的。",
+      "motion": {
+        "mode": "bars",
+        "prompt": "团队不确定新界面是否更易使用。",
+        "action": "加入可核验的证据",
+        "frames": [
+          [
+            "旧观点：相信度:80",
+            "新方案：相信度:20"
+          ],
+          [
+            "旧观点：相信度:55",
+            "新方案：相信度:45"
+          ],
+          [
+            "旧观点：相信度:25",
+            "新方案：相信度:75"
+          ]
+        ],
+        "insight": "Convince 用理由或证据改变对方的认知；现实不保证一定成功。"
+      }
+    },
+    {
+      "word": "Negotiate",
+      "pronunciation": "/nɪˈɡoʊʃieɪt/ · verb 动词",
+      "meaning": "谈判；协商；商议",
+      "core": "双方带着不同的需求，通过交流与调整，尝试找到彼此都能接受的结果。",
+      "body": "**场景一：入职新公司**\n\nI would like to negotiate a higher salary before accepting the offer.\n\n在接受工作邀请之前，我想协商一个更高的薪资。\n\n**场景二：项目合作**\n\nWe are negotiating the terms of the contract.\n\n我们正在协商合同条款。\n\n**词根词源**\n\n源自拉丁语 *negotiari*（从事商业活动），其基础是 *negotium*（事务、商业）。\n\n- neg-：否定。\n- otium：休闲、闲暇。\n\n字面意象是“不处于闲暇状态”，即处理事务、从事商业活动，后来发展出谈判的含义。\n\n**常用搭配：** negotiate a deal、negotiate a salary、negotiate with someone、negotiate terms。\n\n| 关联词 | 核心区别 |\n|--------|--------|\n| Discuss | 讨论某件事 |\n| Bargain | 讨价还价，常涉及价格 |\n| Negotiate | 通过协商争取达成协议 |\n| Dictate（语义反义） | 单方面规定，不给协商空间 |",
+      "motion": {
+        "mode": "cards",
+        "prompt": "二手商品标价 ¥800；卖家最低 ¥700，你最多愿付 ¥750。",
+        "action": "交换报价",
+        "frames": [
+          [
+            "卖家：¥800",
+            "买家：¥650",
+            "还未达成协议"
+          ],
+          [
+            "卖家：¥750",
+            "买家：¥720",
+            "交换条件"
+          ],
+          [
+            "双方同意：¥730",
+            "协议达成"
+          ]
+        ],
+        "insight": "Negotiate 是双方通过沟通和调整，尝试找到都能接受的条件。"
+      }
+    },
+    {
+      "word": "Reconcile",
+      "pronunciation": "/ˈrekənsaɪl/ · verb 动词",
+      "meaning": "使和解；调和；使相互一致",
+      "core": "让原本分离、冲突或不一致的事物重新建立协调关系。",
+      "body": "**场景一：工作与生活**\n\nI'm trying to reconcile my career ambitions with my personal life.\n\n我正在努力协调自己的事业抱负与个人生活。\n\n**场景二：朋友之间发生矛盾**\n\nAfter a long conversation, the two friends finally reconciled.\n\n经过长时间的交谈，两位朋友终于和解了。\n\n**词根词源**\n\n源自拉丁语 *reconciliare*。\n\n# re-\n\n重新、再次\n\n## \\+\n\n# conciliare\n\n联合、使和好\n\nBring together again → Reconcile\n\n**常用搭配：** reconcile A with B、reconcile differences、reconcile accounts（核对账目）、be reconciled with someone。\n\n| 关联词 | 核心区别 |\n|--------|--------|\n| Compromise（旧词） | 通过让步寻找折中方案 |\n| Resolve（旧词） | 解决问题或冲突 |\n| Reconcile | 使冲突的事物重新协调 |\n| Alienate（关系上的反义） | 使疏远、产生隔阂 |",
+      "motion": {
+        "mode": "flow",
+        "prompt": "你既想在工作上成长，也想留出个人生活时间。",
+        "action": "寻找能够兼容的安排",
+        "frames": [
+          [
+            "目标 A：职业成长",
+            "目标 B：个人生活",
+            "时间冲突"
+          ],
+          [
+            "确定工作边界",
+            "安排专注练习与休息"
+          ],
+          [
+            "职业成长与生活平衡",
+            "两个目标协调共存"
+          ]
+        ],
+        "insight": "Reconcile 是让原本冲突、不一致的事物重新协调。",
+        "presentation": "static"
+      }
+    }
+  ]
+}
