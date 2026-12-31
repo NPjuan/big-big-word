@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { catalog, lessonDates, lessonTitles, lessonNumbers, wordCount, occurrences, type LessonWord } from '@/data/learningHub/catalog'
 import { motions } from '@/data/learningHub/motions'
 import MotionLab, { type LabKind } from '@/components/learningHub/MotionLab.vue'
 import LessonCalendar from '@/components/learningHub/LessonCalendar.vue'
 import LessonBody from '@/components/learningHub/LessonBody.vue'
+import DailyProgressCard from '@/components/learningHub/DailyProgressCard.vue'
+import { DAILY_GOAL, DAILY_PROGRESS_KEY, dateKey, dayProgress, readDailyProgress, recordDaily, type DailyProgress } from '@/data/learningHub/dailyProgress'
 
 const search=ref('')
 const latestLesson=lessonNumbers[0] ?? 1
@@ -94,13 +96,46 @@ function readProgress():string[]{
   try{const raw:unknown=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(raw)?raw.filter((x):x is string=>typeof x==='string'&&catalog.some(w=>w.id===x)):[]}catch{return []}
 }
 const visited=ref(readProgress())
+const validIds=new Set(catalog.map(w=>w.id))
+function loadDaily():DailyProgress{try{return readDailyProgress(localStorage.getItem(DAILY_PROGRESS_KEY),validIds)}catch{return {}}}
+const dailyLog=ref(loadDaily())
+const today=ref(dateKey())
+const currentDay=computed(()=>dayProgress(dailyLog.value,today.value))
+const newlyLearned=computed(()=>currentDay.value.learned.length)
+const reviewedToday=computed(()=>currentDay.value.reviewed.length)
+const todayStatus=computed(()=>{
+ if(newlyLearned.value>=DAILY_GOAL)return '今天的新学目标达成！有余力就复习几个旧词。'
+ if(newlyLearned.value>0)return `今天已新学 ${newlyLearned.value} 个词，再学 ${DAILY_GOAL-newlyLearned.value} 个就达成目标。`
+ if(reviewedToday.value>0)return `今天已复习 ${reviewedToday.value} 个词，继续积累新的表达吧。`
+ return '今天认识 5 个新词，从第一个开始。'
+})
+function refreshDate(){today.value=dateKey()}
+let dateTimer:ReturnType<typeof setInterval>|undefined
+onMounted(()=>{dateTimer=setInterval(refreshDate,60000);window.addEventListener('focus',refreshDate)})
+onBeforeUnmount(()=>{if(dateTimer!==undefined)clearInterval(dateTimer);window.removeEventListener('focus',refreshDate)})
 const lessonProgress=computed(()=>Object.fromEntries(lessonNumbers.map(n=>[n,catalog.filter(w=>w.lesson===n&&visited.value.includes(w.id)).length])))
 const completedLessons=computed(()=>lessonNumbers.filter(n=>lessonProgress.value[n]===catalog.filter(w=>w.lesson===n).length))
 const saved=ref(true)
+const activeDayKind=computed(()=>currentDay.value.learned.includes(active.value.id)?'learned':currentDay.value.reviewed.includes(active.value.id)?'reviewed':undefined)
+const completionLabel=computed(()=>activeDayKind.value==='learned'?'✓ 今日已学习':activeDayKind.value==='reviewed'?'✓ 今日已复习':visited.value.includes(active.value.id)?'完成复习':'标记已体验')
+function persistProgress(){
+ try{localStorage.setItem(KEY,JSON.stringify(visited.value));localStorage.setItem(DAILY_PROGRESS_KEY,JSON.stringify(dailyLog.value));saved.value=true}catch{saved.value=false}
+}
 function mark(){
+ refreshDate()
+ const id=active.value.id,kind=activeDayKind.value
+ if(kind){dailyLog.value=recordDaily(dailyLog.value,today.value,id,kind,true);if(kind==='learned')visited.value=visited.value.filter(x=>x!==id)}
+ else if(visited.value.includes(id))dailyLog.value=recordDaily(dailyLog.value,today.value,id,'reviewed')
+ else{visited.value=[...visited.value,id];dailyLog.value=recordDaily(dailyLog.value,today.value,id,'learned')}
+ persistProgress()
+}
+function undoExperience(){
+ refreshDate()
  const id=active.value.id
- visited.value=visited.value.includes(id)?visited.value.filter(x=>x!==id):[...visited.value,id]
- try{localStorage.setItem(KEY,JSON.stringify(visited.value));saved.value=true}catch{saved.value=false}
+ visited.value=visited.value.filter(x=>x!==id)
+ const kind=activeDayKind.value
+ if(kind)dailyLog.value=recordDaily(dailyLog.value,today.value,id,kind,true)
+ persistProgress()
 }
 function barLabel(s:string){return s.replace(/:\d+$/,'')}
 function barValue(s:string){const n=Number(s.match(/:(\d+)$/)?.[1]??0);return Math.max(0,Math.min(100,n))}
@@ -120,8 +155,8 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
         </nav>
       </header>
       <div class="heading">
-        <div class="heading-content"><div class="heading-kicker"><span class="status-dot"></span> DAILY ENGLISH · 每日沉浸词汇</div><h1>感受词义，而不只是背诵。</h1><p>{{ lessonNumbers.length }} 期课程，{{ wordCount }} 个不同词，{{ catalog.length }} 条学习记录。</p></div>
-        <div class="progress-card"><span>学习体验</span><strong>{{ visited.length }} / {{ catalog.length }}</strong><div class="progress-track"><div :style="{width:visited.length/catalog.length*100+'%'}"></div></div></div>
+        <div class="heading-content"><div class="heading-kicker"><span class="status-dot"></span> DAILY ENGLISH · 每日沉浸词汇</div><h1>感受词义，而不只是背诵。</h1><p class="today-status" aria-live="polite">{{ todayStatus }}</p></div>
+        <DailyProgressCard :learned="newlyLearned" :reviewed="reviewedToday" :goal="DAILY_GOAL"/>
       </div>
       <div class="layout">
         <aside class="catalog" aria-label="词汇">
@@ -238,7 +273,8 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
             <LessonBody :body="active.body"/>
           </section>
           <section class="card"><span class="eyebrow">ACTIVE RECALL</span><h3>试着用自己的话回忆词义</h3><p>{{ active.word }} 的核心感觉是什么？</p><button class="secondary recall" :aria-expanded="recall" @click="recall=!recall">{{ recall?'隐藏答案':'看看答案' }}</button><p v-if="recall" class="feedback">{{ active.core }}</p></section>
-          <div class="lesson-navigation"><button class="secondary" :disabled="lessonWords[0]?.id===active.id" @click="move(-1)">上一个词</button><button class="primary" :aria-pressed="visited.includes(active.id)" @click="mark">{{ visited.includes(active.id)?'✓ 已体验 · 撤销':'标记已体验' }}</button><button class="secondary" :disabled="lessonWords[lessonWords.length-1]?.id===active.id" @click="move(1)">下一个词</button></div>
+          <div class="lesson-navigation"><button class="secondary" :disabled="lessonWords[0]?.id===active.id" @click="move(-1)">上一个词</button><button class="primary" :aria-pressed="Boolean(activeDayKind)" :title="activeDayKind?'点击撤销今天的完成记录':undefined" @click="mark">{{ completionLabel }}</button><button class="secondary" :disabled="lessonWords[lessonWords.length-1]?.id===active.id" @click="move(1)">下一个词</button></div>
+          <div v-if="visited.includes(active.id)&&activeDayKind!=='learned'" class="undo-experience"><button type="button" class="text-button" @click="undoExperience">取消累计体验标记</button></div>
           <p v-if="!saved" class="small" role="alert">浏览器不能保存体验记录，此次标记仅本次会话有效。</p>
         </article>
       </div>
@@ -338,4 +374,5 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
 .pronunciation-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;margin:4px 0 12px}.pronunciation-row .phonetic{margin:0;font-size:15px}.pronunciation-button{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:#4e71a5;cursor:pointer}.pronunciation-button svg{width:20px;height:20px;flex-shrink:0}.pronunciation-button:hover,.pronunciation-button[aria-pressed=true]{background:#dbeafe;border-color:#aac8fc;color:#1d4ed8}.speech-error{font-size:12px;color:#7b5b31;margin:0 0 9px}
 .calendar-label{display:block;color:#37415d;font-weight:650;font-size:14px;margin-bottom:8px}
 @media(max-height:520px){.catalog{position:static}}
+.today-status{max-width:100%;color:#5e728e}.undo-experience{display:flex;justify-content:center;margin-top:-8px}.undo-experience button{font-size:12px;color:#7c8da6;background:transparent;border:0}.undo-experience button:hover{color:#385f9c;text-decoration:underline}
 </style>

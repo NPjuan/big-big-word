@@ -3,6 +3,7 @@ import { mount, type VueWrapper } from '@vue/test-utils'
 import router from '../router'
 import LearningHub from '../pages/LearningHub.vue'
 import { inlineTokens } from '../data/learningHub/content'
+import { DAILY_PROGRESS_KEY, dateKey, dayProgress, recordDaily } from '../data/learningHub/dailyProgress'
 import LessonCalendar from '../components/learningHub/LessonCalendar.vue'
 import { catalog, dailyLessons, lessonNumbers, lessonTitles, lessonDates, toBlocks } from '../data/learningHub/catalog'
 
@@ -46,7 +47,8 @@ describe('Learning Hub entry points', () => {
     const wrapper = mount(LearningHub, { global: { plugins: [router] } })
     expect(wrapper.get('.calendar-selection').text()).toContain(`第 ${String(lessonNumbers[0]).padStart(2,'0')} 期`)
     expect(wrapper.text()).toContain(lessonTitles[lessonNumbers[0]! - 1])
-    expect(wrapper.text()).toContain(`1 / ${catalog.length}`)
+    expect(wrapper.get('.daily-learning-value').text()).toBe('0 / 5')
+    expect(wrapper.get('.daily-review-value').text()).toBe('0 个')
     expect(catalog.find(w => w.id==='13-adapt')?.word).toBe('Adapt')
     expect(new Set(catalog.map(w=>w.id)).size).toBe(catalog.length)
     wrapper.unmount()
@@ -224,6 +226,38 @@ describe('Learning Hub entry points', () => {
     wrapper.unmount()
   })
 
+  it('records deliberate daily learning and review separately, with undo and persistence', async () => {
+    localStorage.setItem(progressKey,JSON.stringify(['15-express']))
+    const wrapper=mount(LearningHub,{global:{plugins:[router]}})
+    await pickLesson(wrapper,15)
+    const action=()=>wrapper.get('.lesson-navigation .primary')
+    expect(action().text()).toBe('完成复习')
+    expect(wrapper.get('.daily-review-value').text()).toBe('0 个')
+    await action().trigger('click')
+    expect(wrapper.get('.daily-review-value').text()).toBe('1 个')
+    expect(wrapper.get('.daily-learning-value').text()).toBe('0 / 5')
+    expect(wrapper.get('.mood-face').text()).toBe('😊')
+    expect(action().text()).toBe('✓ 今日已复习')
+    await action().trigger('click')
+    expect(wrapper.get('.daily-review-value').text()).toBe('0 个')
+    expect(JSON.parse(localStorage.getItem(progressKey)||'[]')).toEqual(['15-express'])
+    await action().trigger('click')
+    await wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Assure')!.trigger('click')
+    expect(action().text()).toBe('标记已体验')
+    await action().trigger('click')
+    expect(wrapper.get('.daily-learning-value').text()).toBe('1 / 5')
+    expect(wrapper.get('.today-status').text()).toContain('再学 4 个')
+    const saved=JSON.parse(localStorage.getItem(DAILY_PROGRESS_KEY)||'{}')
+    expect(saved[dateKey()]).toEqual({learned:['15-assure'],reviewed:['15-express']})
+    expect(dayProgress(saved,'2000-01-01')).toEqual({learned:[],reviewed:[]})
+    expect(recordDaily(saved,dateKey(),'15-assure','reviewed')).toEqual(saved)
+    wrapper.unmount()
+    const restored=mount(LearningHub,{global:{plugins:[router]}})
+    expect(restored.get('.daily-learning-value').text()).toBe('1 / 5')
+    expect(restored.get('.daily-review-value').text()).toBe('1 个')
+    restored.unmount()
+  })
+
   it('renders only one legacy entrance and preserves the current interaction and progress', async () => {
     await router.push('/')
     await router.isReady()
@@ -240,7 +274,7 @@ describe('Learning Hub entry points', () => {
     expect(JSON.parse(localStorage.getItem(progressKey) || '[]')).toHaveLength(1)
     wrapper.unmount()
     const restored = mount(LearningHub, { global: { plugins: [router] } })
-    expect(restored.text()).toContain(`1 / ${catalog.length}`)
+    expect(restored.get('.daily-learning-value').text()).toBe('1 / 5')
     restored.unmount()
   })
 })
