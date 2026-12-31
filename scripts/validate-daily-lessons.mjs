@@ -22,10 +22,13 @@ for (const [index, l] of lessons.entries()) {
     assert.ok(!distinct.has(id),`Duplicate word ${w.word} within lesson ${l.lesson}`)
     distinct.add(id)
     assert.ok(w.motion && modes.has(w.motion.mode), `Missing or invalid motion for ${w.word}`)
-    for (const key of ['prompt','action','insight']) assert.ok(nonempty(w.motion[key]),`Missing motion ${key} for ${w.word}`)
+    assert.ok(w.motion.presentation===undefined || ['interactive','static'].includes(w.motion.presentation), `Invalid presentation: ${w.word}`)
+    for (const key of ['prompt','insight']) assert.ok(nonempty(w.motion[key]),`Missing visual ${key} for ${w.word}`)
+    const isStatic=w.motion.presentation==='static'
+    if(!isStatic) assert.ok(nonempty(w.motion.action),`Missing interaction action: ${w.word}`)
     const f=w.motion.frames
-    assert.ok(Array.isArray(f) && f.length>=2 && f.length<=5 && f.every(frame=>Array.isArray(frame) && frame.length>0 && frame.every(nonempty)), `Invalid interaction frames: ${w.word}`)
-    assert.ok(f.some((frame,i)=>i>0 && JSON.stringify(frame)!==JSON.stringify(f[i-1])), `Interaction must change: ${w.word}`)
+    assert.ok(Array.isArray(f) && f.length>=(isStatic?1:2) && f.length<=5 && f.every(frame=>Array.isArray(frame) && frame.length>0 && frame.every(nonempty)), `Invalid interaction frames: ${w.word}`)
+    if (!isStatic) assert.ok(f.some((frame,i)=>i>0 && JSON.stringify(frame)!==JSON.stringify(f[i-1])), `Interaction must change: ${w.word}`)
     if(w.motion.mode==='bars') assert.ok(f.every(frame=>frame.every(s=>/:\d+$/.test(s)&&Number(s.match(/:(\d+)$/)[1])<=100)), `Bar values must be 0–100: ${w.word}`)
     assert.ok(!/chatgpt\.com\/c\/|\bmessageId=|<script\b/i.test(JSON.stringify(w)), 'Do not publish private links or executable text')
   }

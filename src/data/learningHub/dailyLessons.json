@@ -168,7 +168,8 @@
               "同事听到了你的想法"
             ]
           ],
-          "insight": "Express 强调让内部的思想或情绪表现到外部。"
+          "insight": "Express 强调让内部的思想或情绪表现到外部。",
+          "presentation": "static"
         }
       },
       {
@@ -279,7 +280,8 @@
               "两个目标协调共存"
             ]
           ],
-          "insight": "Reconcile 是让原本冲突、不一致的事物重新协调。"
+          "insight": "Reconcile 是让原本冲突、不一致的事物重新协调。",
+          "presentation": "static"
         }
       }
     ]

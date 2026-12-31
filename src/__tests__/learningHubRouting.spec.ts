@@ -1,10 +1,14 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { mount } from '@vue/test-utils'
+import { mount, type VueWrapper } from '@vue/test-utils'
 import router from '../router'
 import LearningHub from '../pages/LearningHub.vue'
 import { catalog, dailyLessons, lessonNumbers, lessonTitles } from '../data/learningHub/catalog'
 
 const progressKey = 'english-learning-hub:experienced:v1'
+async function pickLesson(wrapper:VueWrapper, n:number) {
+  await wrapper.get('#lesson-filter').trigger('click')
+  await wrapper.get(`[data-lesson="${n}"]`).trigger('click')
+}
 
 afterEach(() => localStorage.clear())
 
@@ -29,7 +33,7 @@ describe('Learning Hub entry points', () => {
   it('starts at the latest dated lesson and keeps original lesson identifiers', async () => {
     localStorage.setItem(progressKey, JSON.stringify(['13-adapt']))
     const wrapper = mount(LearningHub, { global: { plugins: [router] } })
-    expect((wrapper.get('#lesson-filter').element as HTMLSelectElement).value).toBe(String(lessonNumbers[0]))
+    expect(wrapper.get('#lesson-filter').text()).toContain(`第 ${String(lessonNumbers[0]).padStart(2,'0')} 期`)
     expect(wrapper.text()).toContain(lessonTitles[lessonNumbers[0]! - 1])
     expect(wrapper.text()).toContain(`1 / ${catalog.length}`)
     expect(catalog.find(w => w.id==='13-adapt')?.word).toBe('Adapt')
@@ -40,12 +44,21 @@ describe('Learning Hub entry points', () => {
   it('renders all appended lesson words and completes their word-specific motions', async () => {
     const wrapper = mount(LearningHub, { global: { plugins: [router] } })
     for (const lesson of dailyLessons) {
-      await wrapper.get('#lesson-filter').setValue(String(lesson.lesson))
+      await pickLesson(wrapper,lesson.lesson)
       expect(wrapper.findAll('.entry')).toHaveLength(5)
       for (const word of lesson.words) {
         const entry = wrapper.findAll('.entry').find(el=>el.get('strong').text()===word.word)
         await entry!.trigger('click')
         expect(wrapper.get('.intro h2').text()).toBe(word.word)
+        if(wrapper.find('.picture-stage').exists()) {
+          expect(wrapper.get('.picture-insight').text()).toContain(word.motion.insight)
+          expect(wrapper.find('.motion-timeline').exists()).toBe(false)
+          continue
+        }
+        if(wrapper.find('.lab').exists()) {
+          expect(wrapper.get('.lab-feedback').text().length).toBeGreaterThan(10)
+          continue
+        }
         expect(wrapper.get('.scene-header').text()).toContain('1 / '+word.motion.frames.length)
         for(let i=1;i<word.motion.frames.length;i++) {
           await wrapper.get('.controls .primary').trigger('click')
@@ -57,6 +70,66 @@ describe('Learning Hub entry points', () => {
     wrapper.unmount()
   })
 
+  it('supports direct inputs in the four hand-crafted word labs and resets them', async () => {
+    const wrapper=mount(LearningHub,{global:{plugins:[router]}})
+    await pickLesson(wrapper,14)
+    const choose = async (word:string) => {
+      await wrapper.findAll('.entry').find(el=>el.get('strong').text()===word)!.trigger('click')
+    }
+    await choose('Identify')
+    await wrapper.get('[aria-label="检查 Name"]').trigger('click')
+    expect(wrapper.get('.lab-feedback').classes()).toContain('caution')
+    await wrapper.get('[aria-label="检查 Email"]').trigger('click')
+    expect(wrapper.get('.lab-feedback').classes()).toContain('success')
+    await choose('Anticipate')
+    await wrapper.get('.lab-secondary').trigger('click')
+    await wrapper.get('.lab-primary').trigger('click')
+    expect(wrapper.get('.lab-feedback').text()).toContain('That’s anticipate')
+    await choose('Weigh')
+    const first=wrapper.get('.job-option.leading').text()
+    await wrapper.get('[aria-label="薪资重要程度"]').setValue('10')
+    await wrapper.get('[aria-label="时间自由重要程度"]').setValue('90')
+    expect(wrapper.get('.job-option.leading').text()).not.toBe(first)
+    await pickLesson(wrapper,15)
+    await choose('Negotiate')
+    await wrapper.get('[aria-label="你的报价"]').setValue('650')
+    await wrapper.get('.lab-primary').trigger('click')
+    expect(wrapper.get('.lab-feedback').classes()).toContain('caution')
+    await wrapper.get('[aria-label="你的报价"]').setValue('730')
+    await wrapper.get('.lab-primary').trigger('click')
+    expect(wrapper.get('.lab-feedback').text()).toContain('双方同意 ¥730')
+    await wrapper.get('.reset-button').trigger('click')
+    expect((wrapper.get('[aria-label="你的报价"]').element as HTMLInputElement).value).toBe('650')
+    wrapper.unmount()
+  })
+
+  it('uses keyboard navigation in the course picker and clears search without losing the course', async () => {
+    const wrapper=mount(LearningHub,{global:{plugins:[router]}})
+    await wrapper.get('#lesson-filter').trigger('keydown',{key:'ArrowDown'})
+    expect(wrapper.get('#lesson-filter').attributes('aria-expanded')).toBe('true')
+    await wrapper.get('.lesson-picker').trigger('keydown',{key:'End'})
+    expect(wrapper.get('[data-lesson="1"]').attributes('tabindex')).toBe('0')
+    await wrapper.get('[data-lesson="1"]').trigger('click')
+    expect(wrapper.get('#lesson-filter').text()).toContain('第 01 期')
+    await wrapper.get('#word-search').setValue('zzz-not-a-word')
+    expect(wrapper.text()).toContain('没有匹配的词汇')
+    await wrapper.get('.search-clear').trigger('click')
+    expect(wrapper.get('#lesson-filter').text()).toContain('第 01 期')
+    expect(wrapper.findAll('.entry')).toHaveLength(5)
+    wrapper.unmount()
+  })
+
+  it('shows static diagrams immediately for words that do not need clicks', async () => {
+    const wrapper=mount(LearningHub,{global:{plugins:[router]}})
+    await pickLesson(wrapper,15)
+    expect(wrapper.get('.intro h2').text()).toBe('Express')
+    expect(wrapper.get('.picture-stage').text()).toContain('内心')
+    expect(wrapper.get('.picture-insight').text()).toContain('Express')
+    expect(wrapper.find('.reset-button').exists()).toBe(false)
+    expect(wrapper.find('.motion-timeline').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
   it('renders only one legacy entrance and preserves the current interaction and progress', async () => {
     await router.push('/')
     await router.isReady()
@@ -64,7 +137,7 @@ describe('Learning Hub entry points', () => {
     expect(wrapper.text()).toContain('感受词义，而不只是背诵。')
     expect(wrapper.findAll('.hub-nav a')).toHaveLength(1)
     expect(wrapper.get('.legacy-link').attributes('href')).toBe('/legacy')
-    await wrapper.get('#lesson-filter').setValue('13')
+    await pickLesson(wrapper,13)
     const button = (label: string) => wrapper.findAll('button').find(el => el.text() === label)!
     await button('切换手机窄屏').trigger('click')
     await button('改成纵排').trigger('click')

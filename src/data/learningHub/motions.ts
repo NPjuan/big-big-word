@@ -1,5 +1,5 @@
 export type Mode = 'flow' | 'bars' | 'cards' | 'stack' | 'path'
-export interface Motion { mode: Mode; prompt: string; action: string; frames: string[][]; insight: string }
+export interface Motion { mode: Mode; prompt: string; action?: string; presentation?: 'interactive' | 'static'; frames: string[][]; insight: string }
 const make = (mode:Mode,prompt:string,action:string,before:string,after:string,insight:string,mid?:string):Motion =>
   ({mode,prompt,action,frames:[before,...(mid?[mid]:[]),after].map(x=>x.split('；')),insight})
 
