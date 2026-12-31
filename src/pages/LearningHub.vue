@@ -113,8 +113,6 @@ function refreshDate(){today.value=dateKey()}
 let dateTimer:ReturnType<typeof setInterval>|undefined
 onMounted(()=>{dateTimer=setInterval(refreshDate,60000);window.addEventListener('focus',refreshDate)})
 onBeforeUnmount(()=>{if(dateTimer!==undefined)clearInterval(dateTimer);window.removeEventListener('focus',refreshDate)})
-const lessonProgress=computed(()=>Object.fromEntries(lessonNumbers.map(n=>[n,catalog.filter(w=>w.lesson===n&&visited.value.includes(w.id)).length])))
-const completedLessons=computed(()=>lessonNumbers.filter(n=>lessonProgress.value[n]===catalog.filter(w=>w.lesson===n).length))
 const saved=ref(true)
 const activeDayKind=computed(()=>currentDay.value.learned.includes(active.value.id)?'learned':currentDay.value.reviewed.includes(active.value.id)?'reviewed':undefined)
 const completionLabel=computed(()=>activeDayKind.value==='learned'?'✓ 今日已学习':activeDayKind.value==='reviewed'?'✓ 今日已复习':visited.value.includes(active.value.id)?'完成复习':'标记已体验')
@@ -163,7 +161,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
           <label for="word-search">查找单词</label>
           <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg><input id="word-search" v-model="search" type="search" placeholder="搜索英文或中文…" autocomplete="off"/><button v-if="search" type="button" class="search-clear" aria-label="清除搜索" @click="search=''">×</button></div>
           <span class="lesson-label calendar-label">课程日历</span>
-          <LessonCalendar v-model="lesson" :lessons="lessonOptions" :completed="completedLessons" :progress="lessonProgress" @change="selectLesson"/>
+          <LessonCalendar v-model="lesson" :lessons="lessonOptions" :today="today" @change="selectLesson"/>
           <p class="small result-count">{{ search?'搜索全部课程':lesson?'本期词汇':'全部词汇' }} · {{ groups.length }} 个</p>
           <div class="entries">
             <button v-for="w in groups" :key="w.id" class="entry" :aria-pressed="selected===w.id || ((!lesson||Boolean(search)) && w.key===active.key)" @click="choose(w)">

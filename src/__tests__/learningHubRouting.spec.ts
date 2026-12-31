@@ -4,6 +4,7 @@ import router from '../router'
 import LearningHub from '../pages/LearningHub.vue'
 import { inlineTokens } from '../data/learningHub/content'
 import { DAILY_PROGRESS_KEY, dateKey, dayProgress, recordDaily } from '../data/learningHub/dailyProgress'
+import DailyProgressCard from '../components/learningHub/DailyProgressCard.vue'
 import LessonCalendar from '../components/learningHub/LessonCalendar.vue'
 import { catalog, dailyLessons, lessonNumbers, lessonTitles, lessonDates, toBlocks } from '../data/learningHub/catalog'
 
@@ -152,7 +153,7 @@ describe('Learning Hub entry points', () => {
     const wrapper=mount(LessonCalendar,{props:{
       modelValue:16,
       lessons:[{number:15,title:'沟通',date:'2026-12-31'},{number:16,title:'新课程',date:'2027-01-01'}],
-      completed:[15],
+      today:'2027-01-01',
     }})
     expect(wrapper.find('.calendar-popover').exists()).toBe(false)
     await wrapper.get('.calendar-trigger').trigger('click')
@@ -160,12 +161,16 @@ describe('Learning Hub entry points', () => {
     expect(wrapper.get('[aria-label="下个月"]').attributes('disabled')).toBeDefined()
     await wrapper.get('[aria-label="上个月"]').trigger('click')
     expect(wrapper.get('.calendar-toolbar strong').text()).toBe('2026年 12月')
-    expect(wrapper.get('[data-date="2026-12-31"]').classes()).toContain('completed')
+    expect(wrapper.findAll('.today-tag')).toHaveLength(0)
+    expect(wrapper.findAll('.calendar-day i')).toHaveLength(0)
     await wrapper.get('[data-date="2026-12-31"]').trigger('click')
     expect(wrapper.emitted('update:modelValue')).toEqual([[15]])
     expect(wrapper.find('.calendar-popover').exists()).toBe(false)
     await wrapper.get('.calendar-trigger').trigger('click')
     expect(wrapper.get('[data-date="2027-01-01"]').attributes('aria-pressed')).toBe('true')
+    expect(wrapper.get('[data-date="2027-01-01"]').attributes('aria-current')).toBe('date')
+    expect(wrapper.findAll('.today-tag')).toHaveLength(1)
+    expect(wrapper.get('.today-tag').text()).toBe('今')
     wrapper.unmount()
   })
 
@@ -223,6 +228,21 @@ describe('Learning Hub entry points', () => {
     expect(wrapper.get('.picture-insight').text()).toContain('Express')
     expect(wrapper.find('.reset-button').exists()).toBe(false)
     expect(wrapper.find('.motion-timeline').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('changes the progress expression at each learned word and animates review too', async () => {
+    const wrapper=mount(DailyProgressCard,{props:{learned:0,reviewed:0,goal:5}})
+    const faces=['🙂','😊','😄','😁','🤩','🥳']
+    for(let learned=0;learned<=5;learned++){
+      await wrapper.setProps({learned})
+      expect(wrapper.get('.mood-face').text()).toBe(faces[learned])
+      expect(wrapper.findAll('.daily-segments .filled')).toHaveLength(learned)
+    }
+    await wrapper.setProps({learned:0,reviewed:1})
+    expect(wrapper.get('.mood-face').text()).toBe('😊')
+    expect(wrapper.get('.mood-character').classes()).toContain('pop')
+    expect(wrapper.get('.daily-review-value').text()).toBe('1 个')
     wrapper.unmount()
   })
 
