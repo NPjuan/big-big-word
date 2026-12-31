@@ -8,7 +8,7 @@ const router = createRouter({
       alias: ['/learning-hub', '/learning-hub-preview'],
       name: 'learning-hub',
       component: () => import('@/pages/LearningHub.vue'),
-      meta: { title: 'English Learning Hub' },
+      meta: { title: 'Word in Motion' },
     },
     {
       path: '/legacy',

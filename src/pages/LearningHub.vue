@@ -7,6 +7,7 @@ import LessonCalendar from '@/components/learningHub/LessonCalendar.vue'
 import LessonBody from '@/components/learningHub/LessonBody.vue'
 import DailyProgressCard from '@/components/learningHub/DailyProgressCard.vue'
 import AuthorSignature from '@/components/learningHub/AuthorSignature.vue'
+import { welcomeMottoForVisit } from '@/data/learningHub/mottos'
 import { DAILY_GOAL, DAILY_PROGRESS_KEY, dateKey, dayProgress, readDailyProgress, recordDaily, type DailyProgress } from '@/data/learningHub/dailyProgress'
 
 const search=ref('')
@@ -125,12 +126,7 @@ const today=ref(dateKey())
 const currentDay=computed(()=>dayProgress(dailyLog.value,today.value))
 const newlyLearned=computed(()=>currentDay.value.learned.length)
 const reviewedToday=computed(()=>currentDay.value.reviewed.length)
-const todayStatus=computed(()=>{
- if(newlyLearned.value>=DAILY_GOAL)return '今天的新学目标达成！有余力就复习几个旧词。'
- if(newlyLearned.value>0)return `今天已新学 ${newlyLearned.value} 个词，再学 ${DAILY_GOAL-newlyLearned.value} 个就达成目标。`
- if(reviewedToday.value>0)return `今天已复习 ${reviewedToday.value} 个词，继续积累新的表达吧。`
- return '今天认识 5 个新词，从第一个开始。'
-})
+const welcomeMotto=welcomeMottoForVisit()
 function refreshDate(){today.value=dateKey()}
 let dateTimer:ReturnType<typeof setInterval>|undefined
 onMounted(()=>{dateTimer=setInterval(refreshDate,60000);window.addEventListener('focus',refreshDate)})
@@ -166,11 +162,11 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
   <main class="hub">
     <div class="shell">
       <header class="top">
-        <div class="brand" aria-label="Word in Motion · English Learning Hub"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 9.7 10.7 23 16 13.3 21.3 23 26.5 9.7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5.8h6.5M2.8 9.7h2.7" stroke="#9dc6ff" stroke-width="2" stroke-linecap="round"/><circle cx="26.5" cy="5.8" r="2" fill="#b8e7ff"/></svg></span><div class="brand-copy"><div class="brand-wordmark">Word <i>in</i> <span>Motion<span class="brand-period">.</span></span></div><span class="brand-caption">ENGLISH LEARNING HUB</span></div></div>
+        <div class="brand" aria-label="Word in Motion"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 9.7 10.7 23 16 13.3 21.3 23 26.5 9.7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5.8h6.5M2.8 9.7h2.7" stroke="#9dc6ff" stroke-width="2" stroke-linecap="round"/><circle cx="26.5" cy="5.8" r="2" fill="#b8e7ff"/></svg></span><div class="brand-copy"><div class="brand-wordmark">Word <i>in</i> <span>Motion<span class="brand-period">.</span></span></div></div></div>
         <AuthorSignature/>
       </header>
       <div class="heading">
-        <div class="heading-content"><div class="heading-kicker"><span class="status-dot"></span> DAILY ENGLISH · 每日沉浸词汇</div><h1>感受词义，而不只是背诵。</h1><p class="today-status" aria-live="polite">{{ todayStatus }}</p></div>
+        <div class="heading-content"><div class="heading-kicker"><span class="status-dot"></span> DAILY ENGLISH · 每日沉浸词汇</div><h1>感受词义，而不只是背诵。</h1><p class="daily-motto">{{ welcomeMotto }}</p></div>
         <DailyProgressCard :learned="newlyLearned" :reviewed="reviewedToday" :goal="DAILY_GOAL"/>
       </div>
       <div class="layout">
@@ -304,7 +300,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
           <p v-if="!saved" class="small" role="alert">浏览器不能保存体验记录，此次标记仅本次会话有效。</p>
         </article>
       </div>
-      <footer>English Learning Hub · V2.1 · {{ wordCount }} Words</footer>
+      <footer>Word in Motion · {{ wordCount }} Words</footer>
     </div>
   </main>
 </template>
@@ -400,10 +396,10 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
 .pronunciation-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px;margin:4px 0 12px}.pronunciation-row .phonetic{margin:0;font-size:15px}.pronunciation-button{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;padding:0;border:0;border-radius:6px;background:transparent;color:#7893b8;cursor:pointer;transition:color .16s ease}.pronunciation-button svg{width:20px;height:20px;flex-shrink:0}.pronunciation-button:hover,.pronunciation-button[aria-pressed=true],.pronunciation-button:focus-visible{background:transparent;color:#2563eb}.speech-error{font-size:12px;color:#7b5b31;margin:0 0 9px}
 .calendar-label{display:block;color:#37415d;font-weight:650;font-size:14px;margin-bottom:8px}
 @media(max-height:520px){.catalog{position:static}}
-.today-status{max-width:100%;color:#5e728e}.undo-experience{display:flex;justify-content:center;margin-top:-8px}.undo-experience button{font-size:12px;color:#7c8da6;background:transparent;border:0}.undo-experience button:hover{color:#385f9c;text-decoration:underline}
+.daily-motto{max-width:100%;color:#5e728e}.undo-experience{display:flex;justify-content:center;margin-top:-8px}.undo-experience button{font-size:12px;color:#7c8da6;background:transparent;border:0}.undo-experience button:hover{color:#385f9c;text-decoration:underline}
 /* A compact editorial wordmark: the W doubles as a moving path. */
-.brand{gap:11px;align-items:center;min-width:0}.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#2158dc,#4d83ee);box-shadow:0 5px 12px #2563eb20;flex:0 0 auto}.brand-mark svg{width:32px;height:32px;transition:transform .24s ease}.brand:hover .brand-mark svg{transform:translateX(1px)}.brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.brand-wordmark{font-size:25px;line-height:1.08;letter-spacing:-1.25px;font-weight:760;color:#24334f;white-space:nowrap}.brand-wordmark i{font-family:Georgia,serif;font-weight:500;font-size:.86em;letter-spacing:-.8px;color:#7794bd}.brand-wordmark>span{color:#2c5fb8}.brand-period{color:#6098f4}.brand-caption{color:#8c9eb7;font-size:9px;font-weight:700;letter-spacing:.17em;line-height:1.1}
-@media(max-width:760px){.brand{gap:8px}.brand-mark{width:34px;height:34px;border-radius:10px}.brand-mark svg{width:26px;height:26px}.brand-wordmark{font-size:20px;letter-spacing:-.8px}.brand-caption{font-size:8px;letter-spacing:.13em}}@media(max-width:360px){.brand-wordmark{font-size:18px}.brand-caption{font-size:7px}.brand-mark{width:31px;height:31px}}
+.brand{gap:11px;align-items:center;min-width:0}.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#2158dc,#4d83ee);box-shadow:0 5px 12px #2563eb20;flex:0 0 auto}.brand-mark svg{width:32px;height:32px;transition:transform .24s ease}.brand:hover .brand-mark svg{transform:translateX(1px)}.brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.brand-wordmark{font-size:25px;line-height:1.08;letter-spacing:-1.25px;font-weight:760;color:#24334f;white-space:nowrap}.brand-wordmark i{font-family:Georgia,serif;font-weight:500;font-size:.86em;letter-spacing:-.8px;color:#7794bd}.brand-wordmark>span{color:#2c5fb8}.brand-period{color:#6098f4}
+@media(max-width:760px){.brand{gap:8px}.brand-mark{width:34px;height:34px;border-radius:10px}.brand-mark svg{width:26px;height:26px}.brand-wordmark{font-size:20px;letter-spacing:-.8px}}@media(max-width:360px){.brand-wordmark{font-size:18px}.brand-mark{width:31px;height:31px}}
 /* A muted sea-glass badge stays distinct from the blue selected state. */
 .entry{position:relative;padding-right:27px;padding-bottom:11px}
 .entry .done-badge,.entry[aria-pressed=true] .done-badge{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#e4f0ef;border:1px solid #cadfdd;color:#4d7977;pointer-events:none}
@@ -418,7 +414,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
  .heading{padding:10px 0 12px;gap:6px;align-items:stretch}
  .heading-content{order:2;flex:1 1 100%;min-width:0}
  .heading-kicker,.heading-content h1{display:none}
- .heading-content .today-status{font-size:11px;line-height:1.4;margin:0;padding:0 2px;color:#6b819d}
+ .heading-content .daily-motto{font-size:11px;line-height:1.4;margin:0;padding:0 2px;color:#6b819d}
  .heading :deep(.today-card){order:1;padding:8px 11px;gap:5px 10px}
  .heading :deep(.daily-progress-track){margin-top:0}
  .layout{gap:13px}

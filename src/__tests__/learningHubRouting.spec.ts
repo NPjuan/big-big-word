@@ -4,6 +4,7 @@ import router from '../router'
 import LearningHub from '../pages/LearningHub.vue'
 import { inlineTokens } from '../data/learningHub/content'
 import { DAILY_PROGRESS_KEY, dateKey, dayProgress, recordDaily } from '../data/learningHub/dailyProgress'
+import { MOTTO_KEY, nextWelcomeMotto, welcomeMottos } from '../data/learningHub/mottos'
 import AuthorSignature from '../components/learningHub/AuthorSignature.vue'
 import DailyProgressCard from '../components/learningHub/DailyProgressCard.vue'
 import LessonCalendar from '../components/learningHub/LessonCalendar.vue'
@@ -234,6 +235,26 @@ describe('Learning Hub entry points', () => {
     wrapper.unmount()
   })
 
+  it('selects a new original welcome line on each visit, without repetition across the pool', () => {
+    localStorage.removeItem(MOTTO_KEY)
+    const seen=new Set<string>()
+    let previous=''
+    for(let i=0;i<welcomeMottos.length;i++){
+      const motto=nextWelcomeMotto(localStorage)
+      expect(seen.has(motto)).toBe(false)
+      seen.add(motto)
+      previous=motto
+    }
+    expect(nextWelcomeMotto(localStorage)).not.toBe(previous)
+    const first=mount(LearningHub,{global:{plugins:[router]}})
+    const initial=first.get('.daily-motto').text()
+    expect(first.find('.brand-caption').exists()).toBe(false)
+    first.unmount()
+    const later=mount(LearningHub,{global:{plugins:[router]}})
+    expect(later.get('.daily-motto').text()).not.toBe(initial)
+    later.unmount()
+  })
+
   it('reveals a private-feeling signature easter egg only when clicked', async () => {
     vi.useFakeTimers()
     const wrapper=mount(AuthorSignature)
@@ -300,6 +321,7 @@ describe('Learning Hub entry points', () => {
     const wrapper=mount(LearningHub,{global:{plugins:[router]}})
     await pickLesson(wrapper,15)
     const action=()=>wrapper.get('.lesson-navigation .primary')
+    const visitMotto=wrapper.get('.daily-motto').text()
     expect(action().text()).toBe('完成复习')
     expect(wrapper.get('.daily-review-value').text()).toBe('0 个')
     await action().trigger('click')
@@ -315,7 +337,7 @@ describe('Learning Hub entry points', () => {
     expect(action().text()).toBe('标记已体验')
     await action().trigger('click')
     expect(wrapper.get('.daily-learning-value').text()).toBe('1 / 5')
-    expect(wrapper.get('.today-status').text()).toContain('再学 4 个')
+    expect(wrapper.get('.daily-motto').text()).toBe(visitMotto)
     const saved=JSON.parse(localStorage.getItem(DAILY_PROGRESS_KEY)||'{}')
     expect(saved[dateKey()]).toEqual({learned:['15-assure'],reviewed:['15-express']})
     const express=wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Express')!
