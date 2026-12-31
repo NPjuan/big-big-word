@@ -145,12 +145,6 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
     <div class="shell">
       <header class="top">
         <div class="brand" aria-label="Word in Motion · English Learning Hub"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 9.7 10.7 23 16 13.3 21.3 23 26.5 9.7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5.8h6.5M2.8 9.7h2.7" stroke="#9dc6ff" stroke-width="2" stroke-linecap="round"/><circle cx="26.5" cy="5.8" r="2" fill="#b8e7ff"/></svg></span><div class="brand-copy"><div class="brand-wordmark">Word <i>in</i> <span>Motion<span class="brand-period">.</span></span></div><span class="brand-caption">ENGLISH LEARNING HUB</span></div></div>
-        <nav class="hub-nav" aria-label="旧版功能">
-          <router-link to="/legacy" class="back legacy-link" aria-label="旧版词库：原学习、复习和历史记录">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v4H5zM6 7v14h12V7M10 11h4"/></svg>
-            <span>旧版词库</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          </router-link>
-        </nav>
       </header>
       <div class="heading">
         <div class="heading-content"><div class="heading-kicker"><span class="status-dot"></span> DAILY ENGLISH · 每日沉浸词汇</div><h1>感受词义，而不只是背诵。</h1><p class="today-status" aria-live="polite">{{ todayStatus }}</p></div>
@@ -170,7 +164,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
             </button>
           </div>
           <p v-if="!groups.length" class="muted">没有匹配的词汇，换个关键词试试。</p>
-          <p class="small">学习记录独立保存在本浏览器，不覆盖原词库复习状态。</p>
+          <p class="small">学习记录保存在当前浏览器。</p>
         </aside>
         <article :key="active.id" class="word">
           <section class="intro">

@@ -287,13 +287,13 @@ describe('Learning Hub entry points', () => {
     restored.unmount()
   })
 
-  it('renders only one legacy entrance and preserves the current interaction and progress', async () => {
+  it('hides the legacy entrance and preserves the current interaction and progress', async () => {
     await router.push('/')
     await router.isReady()
     const wrapper = mount(LearningHub, { global: { plugins: [router] } })
     expect(wrapper.text()).toContain('感受词义，而不只是背诵。')
-    expect(wrapper.findAll('.hub-nav a')).toHaveLength(1)
-    expect(wrapper.get('.legacy-link').attributes('href')).toBe('/legacy')
+    expect(wrapper.findAll('.hub-nav a')).toHaveLength(0)
+    expect(wrapper.find('.legacy-link').exists()).toBe(false)
     await pickLesson(wrapper,13)
     const button = (label: string) => wrapper.findAll('button').find(el => el.text() === label)!
     await button('切换手机窄屏').trigger('click')
