@@ -43,7 +43,7 @@ function showPreview(lesson:DatedLesson,event:MouseEvent|FocusEvent){
  hovered.value=lesson
 }
 function hidePreview(){hovered.value=undefined}
-function dateLabel(l:DatedLesson){const [year,m,d]=l.date.split('-').map(Number);return `${year}年${m}月${d}日 · 第${l.number}期 · ${l.title}`}
+function dateLabel(l:DatedLesson){const [year,m,d]=l.date.split('-').map(Number);return `${year}年${m}月${d}日 · ${l.title}`}
 function shortDate(date:string){const [,m,d]=date.split('-').map(Number);return `${m}月${d}日`}
 function moveMonth(dir:number){
  const [year,m]=parts.value as [number,number],date=new Date(year,m-1+dir,1)
@@ -85,7 +85,7 @@ watch(selected,l=>{if(l&&!open.value)month.value=l.date.slice(0,7)})
  <div ref="root" class="lesson-calendar" @keydown.esc.stop.prevent="close(true)" @focusout="focusout">
   <button ref="trigger" class="calendar-trigger" type="button" aria-label="打开课程日历" aria-haspopup="dialog" :aria-expanded="open" :aria-controls="open?'lesson-calendar-popover':undefined" @click="open?close():show()">
    <span class="date-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M7.5 3.5v4M16.5 3.5v4M3.5 10.5h17"/><path d="M8 15h2m4 0h2"/></svg></span>
-   <span class="calendar-selection"><b>{{selected?shortDate(selected.date):'全部词汇'}}</b><small>{{selected?('第 '+String(selected.number).padStart(2,'0')+' 期'):'所有课程'}}</small></span>
+   <span class="calendar-selection"><b>{{selected?shortDate(selected.date):'全部词汇'}}</b></span>
    <svg class="trigger-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
   </button>
   <div v-if="open" id="lesson-calendar-popover" class="calendar-popover" :class="{above,beside}" :style="{width:panelWidth+'px',left:panelLeft+'px',maxHeight:panelHeight+'px','--panel-top':panelTop+'px'}" role="dialog" aria-label="选择课程日期">
@@ -105,7 +105,7 @@ watch(selected,l=>{if(l&&!open.value)month.value=l.date.slice(0,7)})
   </div>
   <Teleport to="body">
    <div v-if="open&&hovered" id="calendar-date-tooltip" class="date-preview" role="tooltip" :style="{left:tooltipPosition.left+'px',top:tooltipPosition.top+'px',width:tooltipPosition.width+'px'}">
-    <div class="preview-meta"><span>{{shortDate(hovered.date)}} · 第 {{String(hovered.number).padStart(2,'0')}} 期</span></div>
+    <div class="preview-meta"><span>{{hovered.date}}</span></div>
     <strong>{{hovered.title}}</strong>
     <div class="preview-words" v-if="hovered.words?.length"><span v-for="word in hovered.words" :key="word">{{word}}</span></div>
     <p v-else>当天课程包含 5 个词汇</p>

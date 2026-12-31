@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { catalog, lessonDates, lessonTitles, lessonNumbers, wordCount, occurrences, type LessonWord } from '@/data/learningHub/catalog'
 import { motions } from '@/data/learningHub/motions'
 import MotionLab, { type LabKind } from '@/components/learningHub/MotionLab.vue'
 import LessonCalendar from '@/components/learningHub/LessonCalendar.vue'
 import LessonBody from '@/components/learningHub/LessonBody.vue'
 import DailyProgressCard from '@/components/learningHub/DailyProgressCard.vue'
+import AuthorSignature from '@/components/learningHub/AuthorSignature.vue'
 import { DAILY_GOAL, DAILY_PROGRESS_KEY, dateKey, dayProgress, readDailyProgress, recordDaily, type DailyProgress } from '@/data/learningHub/dailyProgress'
 
 const search=ref('')
@@ -80,10 +81,31 @@ const fields=['Name','Email','Company']
 function reset(){labReset.value++;phone.value=false;stacked.value=false;gap.value=8;wizard.value=false;step.value=0;frame.value=0}
 function advance(){if(scene.value)frame.value=Math.min(frame.value+1,scene.value.frames.length-1)}
 function choose(w:LessonWord){selected.value=w.id;reset();recall.value=false}
-function selectLesson(){search.value='';const first=catalog.find(w=>!lesson.value||w.lesson===lesson.value);if(first)choose(first)}
+const mobileCatalogOpen=ref(false)
+const catalogRoot=ref<HTMLElement|null>(null)
+const mobileCatalogTrigger=ref<HTMLButtonElement|null>(null)
+function closeMobileCatalog(restore=false){
+ if(!mobileCatalogOpen.value)return
+ mobileCatalogOpen.value=false
+ if(restore)void nextTick(()=>mobileCatalogTrigger.value?.focus({preventScroll:true}))
+}
+function toggleMobileCatalog(){if(mobileCatalogOpen.value)closeMobileCatalog();else mobileCatalogOpen.value=true}
+function closeOutsideCatalog(event:PointerEvent){if(mobileCatalogOpen.value&&event.target instanceof Node&&!catalogRoot.value?.contains(event.target))closeMobileCatalog()}
+onMounted(()=>document.addEventListener('pointerdown',closeOutsideCatalog))
+onBeforeUnmount(()=>document.removeEventListener('pointerdown',closeOutsideCatalog))
+function chooseEntry(w:LessonWord){choose(w);closeMobileCatalog(true)}
+function selectLesson(){search.value='';const first=catalog.find(w=>!lesson.value||w.lesson===lesson.value);if(first)choose(first);if(lesson.value)closeMobileCatalog(true)}
 const contextWords=computed(()=>occurrences(active.value.key))
 const lessonWords=computed(()=>catalog.filter(w=>w.lesson===active.value.lesson))
-function move(dir:number){const i=lessonWords.value.findIndex(w=>w.id===active.value.id);const next=lessonWords.value[i+dir];if(next){lesson.value=next.lesson;search.value='';choose(next)}}
+const mobileLessonCaption=computed(()=>{
+ if(search.value)return '搜索结果'
+ if(!lesson.value)return '全部词汇'
+ const date=lessonDates[lesson.value]?.split('-').map(Number)
+ return date?`${date[1]}月${date[2]}日`:'课程日期'
+})
+const mobileWordPosition=computed(()=>Math.max(1,lessonWords.value.findIndex(w=>w.id===active.value.id)+1))
+
+function move(dir:number){const i=lessonWords.value.findIndex(w=>w.id===active.value.id);const next=lessonWords.value[i+dir];if(next){lesson.value=next.lesson;search.value='';choose(next);closeMobileCatalog();if(window.matchMedia?.('(max-width: 760px)').matches)void nextTick(()=>document.getElementById('active-word')?.scrollIntoView({block:'start',behavior:'auto'}))}}
 const feedback=computed(()=>{
  if(form.value && active.value.key==='adapt')return !phone.value?'先改变使用环境：切换到窄屏。':stacked.value?'这就是 adapt：根据新环境，改变原来的布局。':'环境已经改变，横排字段现在显得拥挤。试试改成纵排。'
  if(form.value && active.value.key==='adjust')return gap.value===8?'原来的间距为 8px。点击 + 或 − 微调。':'这就是 adjust：间距变了，表单的结构和内容没变。'
@@ -145,34 +167,43 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
     <div class="shell">
       <header class="top">
         <div class="brand" aria-label="Word in Motion · English Learning Hub"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 9.7 10.7 23 16 13.3 21.3 23 26.5 9.7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5.8h6.5M2.8 9.7h2.7" stroke="#9dc6ff" stroke-width="2" stroke-linecap="round"/><circle cx="26.5" cy="5.8" r="2" fill="#b8e7ff"/></svg></span><div class="brand-copy"><div class="brand-wordmark">Word <i>in</i> <span>Motion<span class="brand-period">.</span></span></div><span class="brand-caption">ENGLISH LEARNING HUB</span></div></div>
+        <AuthorSignature/>
       </header>
       <div class="heading">
         <div class="heading-content"><div class="heading-kicker"><span class="status-dot"></span> DAILY ENGLISH · 每日沉浸词汇</div><h1>感受词义，而不只是背诵。</h1><p class="today-status" aria-live="polite">{{ todayStatus }}</p></div>
         <DailyProgressCard :learned="newlyLearned" :reviewed="reviewedToday" :goal="DAILY_GOAL"/>
       </div>
       <div class="layout">
-        <aside class="catalog" aria-label="词汇">
+        <aside ref="catalogRoot" class="catalog" :class="{'catalog-open':mobileCatalogOpen}" aria-label="词汇" @keydown.esc="closeMobileCatalog(true)">
+          <button ref="mobileCatalogTrigger" class="mobile-catalog-toggle" type="button" :aria-expanded="mobileCatalogOpen" aria-controls="catalog-controls" @click="toggleMobileCatalog">
+            <span class="mobile-catalog-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 5h10M7 10h10M7 15h10"/><circle cx="3" cy="5" r=".75"/><circle cx="3" cy="10" r=".75"/><circle cx="3" cy="15" r=".75"/></svg></span>
+            <span class="mobile-catalog-caption"><b>{{mobileLessonCaption}}</b><small>{{mobileCatalogOpen?'收起词汇列表':'选择课程或查找单词'}}</small></span>
+            <span class="mobile-catalog-count">{{mobileWordPosition}} / {{lessonWords.length}}</span>
+            <svg class="mobile-catalog-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </button>
+          <div id="catalog-controls" class="catalog-controls">
           <label for="word-search">查找单词</label>
           <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg><input id="word-search" v-model="search" type="search" placeholder="搜索英文或中文…" autocomplete="off"/><button v-if="search" type="button" class="search-clear" aria-label="清除搜索" @click="search=''">×</button></div>
           <span class="lesson-label calendar-label">课程日历</span>
           <LessonCalendar v-model="lesson" :lessons="lessonOptions" :today="today" @change="selectLesson"/>
           <p class="small result-count">{{ search?'搜索全部课程':lesson?'本期词汇':'全部词汇' }} · {{ groups.length }} 个</p>
           <div class="entries">
-            <button v-for="w in groups" :key="w.id" class="entry" :aria-pressed="selected===w.id || ((!lesson||Boolean(search)) && w.key===active.key)" @click="choose(w)">
-              <strong>{{ w.word }}</strong><span>{{ w.meaning }}</span><small v-if="!lesson||search">第 {{ occurrences(w.key).map(o=>o.lesson).join('、') }} 期</small>
+            <button v-for="w in groups" :key="w.id" class="entry" :aria-pressed="selected===w.id || ((!lesson||Boolean(search)) && w.key===active.key)" @click="chooseEntry(w)">
+              <strong>{{ w.word }}</strong><span>{{ w.meaning }}</span><small v-if="!lesson||search">{{ occurrences(w.key).map(o=>lessonDates[o.lesson]).join('、') }}</small>
               <span v-if="visited.includes(w.id)" class="done-badge" role="img" aria-label="已体验" title="已体验"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 6.2 2.2 2.2 4.7-5"/></svg></span>
             </button>
           </div>
           <p v-if="!groups.length" class="muted">没有匹配的词汇，换个关键词试试。</p>
-          <p class="small">学习记录保存在当前浏览器。</p>
+          <p class="small catalog-footnote">学习记录保存在当前浏览器。</p>
+          </div>
         </aside>
-        <article :key="active.id" class="word">
+        <article id="active-word" :key="active.id" class="word">
           <section class="intro">
-            <div class="eyebrow">Lesson {{ String(active.lesson).padStart(2,'0') }} · {{ lessonTitles[active.lesson-1] }}<template v-if="lessonDates[active.lesson]"> · {{ lessonDates[active.lesson] }}</template></div>
+            <div class="eyebrow lesson-date" :title="lessonTitles[active.lesson-1]">{{lessonDates[active.lesson]}}</div>
             <h2><a :href="dictionaryUrl" target="_blank" rel="noopener noreferrer" class="dictionary-word" :aria-label="'在剑桥词典查询 '+active.word+'（新标签页）'" title="打开剑桥词典">{{ active.word }}<svg class="dictionary-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h5v5M16 4l-7 7M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3"/></svg></a></h2>
             <div class="pronunciation-row"><span class="phonetic">{{ active.pronunciation }}</span><button class="pronunciation-button" type="button" :aria-label="speaking?'停止播放':'播放 '+active.word+' 的发音'" :aria-pressed="speaking" :title="speaking?'停止播放':'播放浏览器英语发音'" @click="playPronunciation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><template v-if="!speaking"><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></template><template v-else><path d="M16 9h5v6h-5z"/></template></svg></button></div>
             <p v-if="speechError" class="speech-error" role="status">{{speechError}}</p>
-            <div v-if="contextWords.length>1" class="occurrences"><span>重复学习于</span><button v-for="w in contextWords" :key="w.id" class="secondary" :aria-pressed="w.id===active.id" @click="choose(w)">第 {{ w.lesson }} 期</button></div>
+            <div v-if="contextWords.length>1" class="occurrences"><span>重复学习于</span><button v-for="w in contextWords" :key="w.id" class="secondary" :aria-pressed="w.id===active.id" @click="choose(w)">{{lessonDates[w.lesson]}}</button></div>
             <h3>{{ active.meaning }}</h3><p>{{ active.core }}</p>
           </section>
           <section class="card motion-card">
@@ -262,7 +293,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
           </section>
           <section class="card lesson-content">
             <span class="eyebrow">SCENES &amp; USAGE</span><h3>场景、词源、搭配与辨析</h3>
-            <p class="small">{{ active.date?'每日课程教学正文已同步，词义图解与互动为网站重制。':active.supplement?'第 13 期原卡片全文暂未恢复；以下为补充教学。':'从历史课程恢复的可用内容；原交互图和可能缺失的段落未导入。' }}</p>
+            <p class="small">{{ active.date?'每日课程教学正文已同步，词义图解与互动为网站重制。':active.supplement?'12月29日原卡片全文暂未恢复；以下为补充教学。':'从历史课程恢复的可用内容；原交互图和可能缺失的段落未导入。' }}</p>
             <LessonBody :body="active.body"/>
           </section>
           <section class="card"><span class="eyebrow">ACTIVE RECALL</span><h3>试着用自己的话回忆词义</h3><p>{{ active.word }} 的核心感觉是什么？</p><button class="secondary recall" :aria-expanded="recall" @click="recall=!recall">{{ recall?'隐藏答案':'看看答案' }}</button><p v-if="recall" class="feedback">{{ active.core }}</p></section>
@@ -377,4 +408,37 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
 .done-badge svg{width:12px;height:12px;color:inherit}
 .entry[aria-pressed=true] .done-badge{background:#dfeeed;border-color:#c5dcd9}
 @media(max-width:760px){.entry{padding-right:25px;padding-bottom:11px}.entry .done-badge{right:5px;bottom:5px;width:20px;height:20px}}
+/* Mobile starts with the lesson, not a large stack of navigation controls. */
+.mobile-catalog-toggle{display:none}
+@media(max-width:760px){
+ .shell{padding:11px 13px 16px}
+ .top{padding-bottom:9px}
+ .heading{padding:10px 0 12px;gap:6px;align-items:stretch}
+ .heading-content{order:2;flex:1 1 100%;min-width:0}
+ .heading-kicker,.heading-content h1{display:none}
+ .heading-content .today-status{font-size:11px;line-height:1.4;margin:0;padding:0 2px;color:#6b819d}
+ .heading :deep(.today-card){order:1;padding:8px 11px;gap:5px 10px}
+ .heading :deep(.daily-segments){margin-top:0}
+ .layout{gap:13px}
+ .catalog{position:relative!important;top:auto;z-index:5;background:transparent;border:0;box-shadow:none;padding:0;max-height:none;overflow:visible}
+ .mobile-catalog-toggle{width:100%;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #dce5f0;border-radius:12px;text-align:left;padding:8px 10px;min-height:47px;font:inherit;cursor:pointer;color:#334d70}
+ .mobile-catalog-toggle[aria-expanded=true]{border-color:#a8c4ee;background:#f8fbff}
+ .mobile-catalog-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#eef4fb;color:#5a79a8;flex-shrink:0}
+ .mobile-catalog-icon svg{width:18px;height:18px}
+ .mobile-catalog-caption{flex:1;min-width:0;display:grid;gap:1px}
+ .mobile-catalog-caption b{font-size:12px;font-weight:700;line-height:1.35}
+ .mobile-catalog-caption small{font-size:10px;color:#8598b1;line-height:1.35}
+ .mobile-catalog-count{font-size:11px;color:#758da9;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .mobile-catalog-chevron{width:16px;height:16px;color:#7087aa;flex-shrink:0;transition:transform .15s}
+ .mobile-catalog-toggle[aria-expanded=true] .mobile-catalog-chevron{transform:rotate(180deg)}
+ .catalog-controls{display:none}
+ .catalog.catalog-open .catalog-controls{display:block;position:absolute;top:calc(100% + 7px);left:0;right:0;background:white;border:1px solid #dbe5f3;padding:13px;border-radius:15px;box-shadow:0 12px 32px #20365b20;z-index:20}
+ .catalog .entries{max-height:min(34dvh,210px);margin:6px 0;overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog-footnote{margin-bottom:0;font-size:10px}
+ .word{scroll-margin-top:12px}
+ .intro{padding:3px 2px 0}
+ .intro h2{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){.mobile-catalog-chevron{transition:none}}
+.top{align-items:center}.intro .lesson-date{font-variant-numeric:tabular-nums;letter-spacing:.04em}
 </style>

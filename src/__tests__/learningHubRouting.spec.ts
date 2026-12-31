@@ -4,6 +4,7 @@ import router from '../router'
 import LearningHub from '../pages/LearningHub.vue'
 import { inlineTokens } from '../data/learningHub/content'
 import { DAILY_PROGRESS_KEY, dateKey, dayProgress, recordDaily } from '../data/learningHub/dailyProgress'
+import AuthorSignature from '../components/learningHub/AuthorSignature.vue'
 import DailyProgressCard from '../components/learningHub/DailyProgressCard.vue'
 import LessonCalendar from '../components/learningHub/LessonCalendar.vue'
 import { catalog, dailyLessons, lessonNumbers, lessonTitles, lessonDates, toBlocks } from '../data/learningHub/catalog'
@@ -46,8 +47,10 @@ describe('Learning Hub entry points', () => {
   it('starts at the latest dated lesson and keeps original lesson identifiers', async () => {
     localStorage.setItem(progressKey, JSON.stringify(['13-adapt']))
     const wrapper = mount(LearningHub, { global: { plugins: [router] } })
-    expect(wrapper.get('.calendar-selection').text()).toContain(`第 ${String(lessonNumbers[0]).padStart(2,'0')} 期`)
-    expect(wrapper.text()).toContain(lessonTitles[lessonNumbers[0]! - 1])
+    const [,m,d]=lessonDates[lessonNumbers[0]!]!.split('-').map(Number)
+    expect(wrapper.get('.calendar-selection').text()).toBe(`${m}月${d}日`)
+    expect(wrapper.get('.intro .lesson-date').text()).toBe(lessonDates[lessonNumbers[0]!])
+    expect(wrapper.get('.intro .lesson-date').attributes('title')).toBe(lessonTitles[lessonNumbers[0]! - 1])
     expect(wrapper.get('.daily-learning-value').text()).toBe('0 / 5')
     expect(wrapper.get('.daily-review-value').text()).toBe('0 个')
     expect(catalog.find(w => w.id==='13-adapt')?.word).toBe('Adapt')
@@ -126,7 +129,7 @@ describe('Learning Hub entry points', () => {
     await wrapper.get('.calendar-trigger').trigger('click')
     expect(wrapper.get('.calendar-day[data-lesson="15"]').attributes('data-date')).toBe('2026-12-31')
     await wrapper.get('.calendar-day[data-date="2026-12-17"]').trigger('click')
-    expect(wrapper.get('.calendar-selection').text()).toContain('第 01 期')
+    expect(wrapper.get('.calendar-selection').text()).toContain('12月17日')
     expect(wrapper.find('.calendar-popover').exists()).toBe(false)
     await wrapper.get('.calendar-trigger').trigger('click')
     expect(wrapper.get('.calendar-day[data-lesson="1"]').attributes('aria-pressed')).toBe('true')
@@ -135,12 +138,12 @@ describe('Learning Hub entry points', () => {
     expect(document.getElementById('calendar-date-tooltip')?.textContent).toContain('Reconcile')
     await wrapper.get('.calendar-day[data-lesson="15"]').trigger('mouseleave')
     expect(document.getElementById('calendar-date-tooltip')).toBeNull()
-    expect(wrapper.get('.calendar-selection').text()).toContain('第 01 期')
+    expect(wrapper.get('.calendar-selection').text()).toContain('12月17日')
     await wrapper.get('.calendar-trigger').trigger('click')
     await wrapper.get('#word-search').setValue('zzz-not-a-word')
     expect(wrapper.text()).toContain('没有匹配的词汇')
     await wrapper.get('.search-clear').trigger('click')
-    expect(wrapper.get('.calendar-selection').text()).toContain('第 01 期')
+    expect(wrapper.get('.calendar-selection').text()).toContain('12月17日')
     expect(wrapper.findAll('.entry')).toHaveLength(5)
     await wrapper.get('.calendar-trigger').trigger('click')
     await wrapper.get('.all-lessons').trigger('click')
@@ -228,6 +231,40 @@ describe('Learning Hub entry points', () => {
     expect(wrapper.get('.picture-insight').text()).toContain('Express')
     expect(wrapper.find('.reset-button').exists()).toBe(false)
     expect(wrapper.find('.motion-timeline').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('reveals a private-feeling signature easter egg only when clicked', async () => {
+    vi.useFakeTimers()
+    const wrapper=mount(AuthorSignature)
+    try{
+      expect(wrapper.get('.author-signature').text()).toContain('Panjunyuan')
+      expect(wrapper.find('.signature-note').exists()).toBe(false)
+      await wrapper.get('.author-signature').trigger('click')
+      expect(wrapper.get('.signature-note').text()).toContain('Made with curiosity.')
+      expect(document.querySelectorAll('.signature-particle')).toHaveLength(18)
+      await wrapper.get('.author-signature').trigger('click')
+      expect(wrapper.get('.signature-note').text()).toContain('A little more English')
+      expect(document.querySelectorAll('.signature-particle')).toHaveLength(18)
+      await vi.advanceTimersByTimeAsync(2400)
+      expect(wrapper.find('.signature-note').exists()).toBe(false)
+      expect(document.querySelector('.signature-burst')).toBeNull()
+    }finally{wrapper.unmount();vi.useRealTimers()}
+  })
+
+  it('keeps the mobile navigation collapsed initially and closes it on explicit word selection', async () => {
+    const wrapper=mount(LearningHub,{global:{plugins:[router]}})
+    const button=wrapper.get('.mobile-catalog-toggle')
+    expect(button.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.get('.catalog').classes()).not.toContain('catalog-open')
+    await button.trigger('click')
+    expect(button.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.get('.catalog').classes()).toContain('catalog-open')
+    await wrapper.get('#word-search').setValue('Reconcile')
+    expect(button.attributes('aria-expanded')).toBe('true')
+    await wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Reconcile')!.trigger('click')
+    expect(button.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.get('.intro h2').text()).toBe('Reconcile')
     wrapper.unmount()
   })
 
