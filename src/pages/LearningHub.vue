@@ -199,8 +199,10 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
         </aside>
         <article id="active-word" :key="active.id" class="word">
           <section class="intro">
-            <div class="eyebrow lesson-date" :title="lessonTitles[active.lesson-1]">{{lessonDates[active.lesson]}}</div>
+            <div class="word-title-row">
             <h2><a :href="dictionaryUrl" target="_blank" rel="noopener noreferrer" class="dictionary-word" :aria-label="'在剑桥词典查询 '+active.word+'（新标签页）'" title="打开剑桥词典">{{ active.word }}<svg class="dictionary-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h5v5M16 4l-7 7M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3"/></svg></a></h2>
+              <time class="lesson-date" :class="{'mobile-date-redundant':lesson===active.lesson&&!search}" :datetime="lessonDates[active.lesson]" :title="lessonTitles[active.lesson-1]">{{lessonDates[active.lesson]}}</time>
+            </div>
             <div class="pronunciation-row"><span class="phonetic">{{ active.pronunciation }}</span><button class="pronunciation-button" type="button" :aria-label="speaking?'停止播放':'播放 '+active.word+' 的发音'" :aria-pressed="speaking" :title="speaking?'停止播放':'播放浏览器英语发音'" @click="playPronunciation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><template v-if="!speaking"><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></template><template v-else><path d="M16 9h5v6h-5z"/></template></svg></button></div>
             <p v-if="speechError" class="speech-error" role="status">{{speechError}}</p>
             <div v-if="contextWords.length>1" class="occurrences"><span>重复学习于</span><button v-for="w in contextWords" :key="w.id" class="secondary" :aria-pressed="w.id===active.id" @click="choose(w)">{{lessonDates[w.lesson]}}</button></div>
@@ -440,5 +442,6 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
  .intro h2{margin-top:6px}
 }
 @media(prefers-reduced-motion:reduce){.mobile-catalog-chevron{transition:none}}
-.top{align-items:center}.intro .lesson-date{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.top{align-items:center}.word-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}.word-title-row h2{flex:1;min-width:0}.intro .lesson-date{flex-shrink:0;color:#8194ae;font-size:12px;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.015em}
+@media(max-width:760px){.word-title-row{gap:7px}.intro .lesson-date{font-size:10px}.intro .lesson-date.mobile-date-redundant{display:none}}
 </style>
