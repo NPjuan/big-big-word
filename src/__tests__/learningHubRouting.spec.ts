@@ -240,13 +240,24 @@ describe('Learning Hub entry points', () => {
     try{
       expect(wrapper.get('.author-signature').text()).toContain('Panjunyuan')
       expect(wrapper.find('.signature-note').exists()).toBe(false)
+      const seen=new Set<string>()
+      let previous=''
+      for(let i=0;i<36;i++){
+        await wrapper.get('.author-signature').trigger('click')
+        const text=wrapper.get('.signature-note').text()
+        expect(seen.has(text)).toBe(false)
+        seen.add(text)
+        previous=text
+        expect(document.querySelectorAll('.signature-particle')).toHaveLength(18)
+      }
+      expect([...seen].some(text=>/[\u4e00-\u9fff]/.test(text))).toBe(true)
+      expect([...seen].some(text=>/^[A-Za-z]/.test(text))).toBe(true)
       await wrapper.get('.author-signature').trigger('click')
-      expect(wrapper.get('.signature-note').text()).toContain('Made with curiosity.')
-      expect(document.querySelectorAll('.signature-particle')).toHaveLength(18)
-      await wrapper.get('.author-signature').trigger('click')
-      expect(wrapper.get('.signature-note').text()).toContain('A little more English')
-      expect(document.querySelectorAll('.signature-particle')).toHaveLength(18)
-      await vi.advanceTimersByTimeAsync(2400)
+      expect(wrapper.get('.signature-note').text()).not.toBe(previous)
+      await vi.advanceTimersByTimeAsync(1900)
+      expect(document.querySelector('.signature-burst')).toBeNull()
+      expect(wrapper.find('.signature-note').exists()).toBe(true)
+      await vi.advanceTimersByTimeAsync(2500)
       expect(wrapper.find('.signature-note').exists()).toBe(false)
       expect(document.querySelector('.signature-burst')).toBeNull()
     }finally{wrapper.unmount();vi.useRealTimers()}
