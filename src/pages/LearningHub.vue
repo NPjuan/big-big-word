@@ -146,7 +146,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
   <main class="hub">
     <div class="shell">
       <header class="top">
-        <div><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3.5 7.5 10 4v15l-6.5-3.5zM20.5 7.5 14 4v15l6.5-3.5z"/></svg></span>English Learning Hub</div><p>Word in Motion · 个人英语学习</p></div>
+        <div class="brand" aria-label="Word in Motion · English Learning Hub"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5.5 9.7 10.7 23 16 13.3 21.3 23 26.5 9.7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 5.8h6.5M2.8 9.7h2.7" stroke="#9dc6ff" stroke-width="2" stroke-linecap="round"/><circle cx="26.5" cy="5.8" r="2" fill="#b8e7ff"/></svg></span><div class="brand-copy"><div class="brand-wordmark">Word <i>in</i> <span>Motion<span class="brand-period">.</span></span></div><span class="brand-caption">ENGLISH LEARNING HUB</span></div></div>
         <nav class="hub-nav" aria-label="旧版功能">
           <router-link to="/legacy" class="back legacy-link" aria-label="旧版词库：原学习、复习和历史记录">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v4H5zM6 7v14h12V7M10 11h4"/></svg>
@@ -375,4 +375,7 @@ watch(search,()=>{if(groups.value.length&&!groups.value.some(w=>search.value.tri
 .calendar-label{display:block;color:#37415d;font-weight:650;font-size:14px;margin-bottom:8px}
 @media(max-height:520px){.catalog{position:static}}
 .today-status{max-width:100%;color:#5e728e}.undo-experience{display:flex;justify-content:center;margin-top:-8px}.undo-experience button{font-size:12px;color:#7c8da6;background:transparent;border:0}.undo-experience button:hover{color:#385f9c;text-decoration:underline}
+/* A compact editorial wordmark: the W doubles as a moving path. */
+.brand{gap:11px;align-items:center;min-width:0}.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#2158dc,#4d83ee);box-shadow:0 5px 12px #2563eb20;flex:0 0 auto}.brand-mark svg{width:32px;height:32px;transition:transform .24s ease}.brand:hover .brand-mark svg{transform:translateX(1px)}.brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.brand-wordmark{font-size:25px;line-height:1.08;letter-spacing:-1.25px;font-weight:760;color:#24334f;white-space:nowrap}.brand-wordmark i{font-family:Georgia,serif;font-weight:500;font-size:.86em;letter-spacing:-.8px;color:#7794bd}.brand-wordmark>span{color:#2c5fb8}.brand-period{color:#6098f4}.brand-caption{color:#8c9eb7;font-size:9px;font-weight:700;letter-spacing:.17em;line-height:1.1}
+@media(max-width:760px){.brand{gap:8px}.brand-mark{width:34px;height:34px;border-radius:10px}.brand-mark svg{width:26px;height:26px}.brand-wordmark{font-size:20px;letter-spacing:-.8px}.brand-caption{font-size:8px;letter-spacing:.13em}}@media(max-width:360px){.brand-wordmark{font-size:18px}.brand-caption{font-size:7px}.brand-mark{width:31px;height:31px}}
 </style>
