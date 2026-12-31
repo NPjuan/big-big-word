@@ -249,6 +249,15 @@ describe('Learning Hub entry points', () => {
     expect(wrapper.get('.today-status').text()).toContain('再学 4 个')
     const saved=JSON.parse(localStorage.getItem(DAILY_PROGRESS_KEY)||'{}')
     expect(saved[dateKey()]).toEqual({learned:['15-assure'],reviewed:['15-express']})
+    const express=wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Express')!
+    const assure=wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Assure')!
+    const convince=wrapper.findAll('.entry').find(el=>el.get('strong').text()==='Convince')!
+    expect(express.get('.done-corner').attributes('aria-label')).toBe('已体验')
+    expect(assure.get('.done-corner').attributes('aria-label')).toBe('已体验')
+    expect(convince.find('.done-corner').exists()).toBe(false)
+    expect(express.attributes('aria-pressed')).toBe('false')
+    expect(assure.attributes('aria-pressed')).toBe('true')
+
     expect(dayProgress(saved,'2000-01-01')).toEqual({learned:[],reviewed:[]})
     expect(recordDaily(saved,dateKey(),'15-assure','reviewed')).toEqual(saved)
     wrapper.unmount()
