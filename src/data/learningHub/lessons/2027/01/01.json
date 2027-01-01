@@ -1,0 +1,128 @@
+{
+  "lesson": 16,
+  "date": "2027-01-01",
+  "title": "从目标到成长",
+  "source": "daily",
+  "words": [
+    {
+      "word": "Aspire",
+      "pronunciation": "/əˈspaɪər/ · verb · 动词",
+      "meaning": "渴望；向往；立志",
+      "core": "内心被一个更高、更理想的目标所吸引。",
+      "body": "Want 是想要某样东西，而 aspire 往往意味着你希望成为一个更好的自己，或者达到更高的水平。\n\n**场景一：职业发展**\n\nI aspire to become a designer who creates meaningful products.\n\n我立志成为一名能够创造有意义产品的设计师。\n\n**场景二：个人成长**\n\nShe aspires to live a more independent and fulfilling life.\n\n她向往更加独立、充实的生活。\n\n**词根词源**\n\n# a(s)-\n\n朝向，源于 ad-\n\n## +\n\n# spirare\n\n呼吸\n\nBreathe toward → Aspire\n\n源自拉丁语 aspirare，由朝向某物呼吸、渴望，引申为追求理想。\n\n同源词：inspire（激励）、expire（到期；呼出最后一口气）、respiration（呼吸）。\n\n**常用搭配：** aspire to do something、aspire to greatness、aspiring designer、career aspirations。\n\n| 关联词 | 核心区别 |\n|--------|--------|\n| Want | 普通的想要 |\n| Desire | 较强烈的渴望 |\n| Pursue（旧词） | 采取行动追求目标 |\n| Aspire | 向往更高的目标 |\n| Give up（语义反义） | 放弃追求 |",
+      "motion": {
+        "mode": "path",
+        "presentation": "static",
+        "prompt": "眼前的自己，与心中更高的目标。",
+        "frames": [
+          [
+            "现在：能用英语表达基本想法",
+            "向往：自信地用英语交流",
+            "理想：成为更好的自己"
+          ]
+        ],
+        "insight": "Aspire 是向往更高的目标，不等于已经实现它。"
+      }
+    },
+    {
+      "word": "Initiate",
+      "pronunciation": "/ɪˈnɪʃieɪt/ · verb · 动词",
+      "meaning": "发起；启动；使开始",
+      "core": "主动触发一个原本尚未开始的过程。",
+      "body": "想象一排多米诺骨牌。所有条件都已经准备好了，但需要有人推倒第一块。\n\n**场景一：团队合作**\n\nWe need to initiate a discussion about improving the user experience.\n\n我们需要发起一场关于改善用户体验的讨论。\n\n**场景二：解决人际矛盾**\n\nNeither of them wanted to initiate the conversation.\n\n他们两个人都不愿意主动开启对话。\n\n**词根词源**\n\n源自拉丁语 *initiare*（开始、引入），与 *initium*（开端）有关，进一步来自 *inire*。\n\n- in-：进入。\n- ire：走。\n\n字面意象是走进去、进入一个新的过程。\n\n关联词：initial（最初的）、initiative（主动性；倡议）、initialization（初始化）。\n\n**常用搭配：** initiate a conversation、initiate a project、initiate a process、initiate changes。\n\n| 关联词 | 核心区别 |\n|--------|--------|\n| Start | 普通的开始 |\n| Launch | 正式推出或启动 |\n| Trigger（旧词） | 触发某种反应 |\n| Initiate | 主动发起一个过程 |\n| Terminate（反义） | 终止过程 |",
+      "motion": {
+        "mode": "flow",
+        "prompt": "多米诺骨牌已经排好，但过程还没有开始。",
+        "action": "推倒第一块",
+        "frames": [
+          [
+            "准备完毕",
+            "第一块尚未推动",
+            "连锁反应未开始"
+          ],
+          [
+            "主动推动第一块",
+            "后续骨牌依次倒下",
+            "过程已启动"
+          ]
+        ],
+        "insight": "Initiate 强调主动发起，让原本尚未开始的过程启动。"
+      }
+    },
+    {
+      "word": "Maintain",
+      "pronunciation": "/meɪnˈteɪn/ · verb · 动词",
+      "meaning": "维持；保持；维护；坚持某种观点",
+      "core": "通过持续的努力，使某种状态不发生不希望出现的改变。",
+      "body": "建立一个好习惯和维持一个好习惯，是两件不同的事情。\n\n**场景一：保持健康**\n\nRegular exercise helps me maintain a healthy lifestyle.\n\n规律锻炼帮助我保持健康的生活方式。\n\n**场景二：软件维护**\n\nIt's important to maintain the website as the vocabulary library grows.\n\n随着词汇库不断扩大，持续维护网站十分重要。\n\n**词根词源**\n\n# manu\n\n手\n\n## +\n\n# tenere\n\n握住、保持\n\nHold in the hand → Maintain\n\n经古法语 maintenir 进入英语，历史意象是用手握住、支撑。\n\n与 tenere 有词源联系的单词：\n\n- Retain：保留。\n- Sustain：支撑、维持（旧词）。\n- Contain：容纳、包含。\n- Obtain：获得。\n\n**常用搭配：** maintain balance、maintain quality、maintain a relationship、maintain consistency。\n\n| 关联词 | 核心区别 |\n|--------|--------|\n| Keep | 广义的保持 |\n| Preserve | 保护原有状态，防止损坏 |\n| Sustain（旧词） | 提供支持，使某事持续 |\n| Maintain | 通过必要努力维持状态 |\n| Neglect（语义反义） | 疏于照顾或维护 |",
+      "motion": {
+        "mode": "cards",
+        "presentation": "static",
+        "prompt": "建立好习惯之后，还要让它持续下去。",
+        "frames": [
+          [
+            "周一：完成练习",
+            "周二：工作忙"
+          ],
+          [
+            "周二：调整时间，仍坚持练习",
+            "周三：习惯持续"
+          ]
+        ],
+        "insight": "Maintain 强调通过持续努力保持既有状态，而非只是开始。"
+      }
+    },
+    {
+      "word": "Refine",
+      "pronunciation": "/rɪˈfaɪn/ · verb · 动词",
+      "meaning": "精炼；提纯；改进；打磨",
+      "core": "去除不必要的部分，让已有的事物更加精确、纯粹或成熟。",
+      "body": "这个词非常适合描述设计工作。一个产品已经能够使用，但你不断减少冗余、调整细节、优化体验，这个过程就是 refine。\n\n**场景一：产品设计**\n\nWe need to refine the interface without adding unnecessary complexity.\n\n我们需要进一步打磨界面，而不是增加不必要的复杂性。\n\n**场景二：表达能力**\n\nReading and writing regularly can help you refine your communication skills.\n\n经常阅读和写作能够帮助你进一步提升表达能力。\n\n**词根词源**\n\n经法语 *raffiner* 等历史词形发展而来，与 fine（精细的、纯净的）有关。\n\n可以用 re- + fine 建立记忆联想：进一步使某物变得精细。不过，这是一种便于记忆的拆解，并非完整的历史构词过程。\n\n关联词：refined（精致的）、refinement（改进；精炼）、unrefined（未经提炼的）。\n\n**常用搭配：** refine a design、refine a strategy、refine your skills、refine an idea。\n\n| 关联词 | 核心区别 |\n|--------|--------|\n| Improve | 泛指使事物变得更好 |\n| Adjust（旧词） | 调整参数或状态 |\n| Transform（旧词） | 发生显著、深层的改变 |\n| Refine | 在已有基础上进行细致打磨 |\n| Degrade（语义反义） | 使品质下降 |",
+      "motion": {
+        "mode": "cards",
+        "presentation": "static",
+        "prompt": "界面原本可用，但仍有冗余元素。",
+        "frames": [
+          [
+            "标题与副标题重复",
+            "两个按钮执行同一操作",
+            "布局略显拥挤"
+          ],
+          [
+            "保留一个清晰标题",
+            "合并重复操作",
+            "调整间距，内容更易阅读"
+          ]
+        ],
+        "insight": "Refine 不是推倒重来，而是在已有基础上细致打磨、去除冗余。"
+      }
+    },
+    {
+      "word": "Accomplish",
+      "pronunciation": "/əˈkɑːmplɪʃ/ · verb · 动词",
+      "meaning": "完成；实现；达成",
+      "core": "经过一定的努力，让原本设定的目标真正成为现实。",
+      "body": "它带有一种从未完成到完成的成就感。\n\n**场景一：工作成果**\n\nWe accomplished more than we had expected this year.\n\n今年我们取得的成果超出了原本的预期。\n\n**场景二：个人目标**\n\nI feel a sense of accomplishment whenever I finish a challenging task.\n\n每当完成一项具有挑战性的任务，我都会感到一种成就感。\n\n**词根词源**\n\n经古法语 *acomplir* 进入英语，最终与拉丁语 *complere*（填满、完成）有关。\n\n# com-\n\n完全、彻底\n\n## +\n\n# plere\n\n填满\n\nFill completely → Accomplish\n\n从填满、完成，引申为实现目标。\n\n相关词源家族：complete（完成的）、complement（补充）、implement（落实，旧词）。\n\n**常用搭配：** accomplish a goal、accomplish a task、accomplish a mission、a sense of accomplishment。\n\n| 关联词 | 核心区别 |\n|--------|--------|\n| Finish | 到达某件事的结束点 |\n| Complete | 使事物完整、没有遗漏 |\n| Achieve | 达到某种目标或成果 |\n| Accomplish | 成功完成任务或实现目标 |\n| Fail（语义反义） | 未能成功完成 |",
+      "motion": {
+        "mode": "bars",
+        "prompt": "把完成学习任务作为一个目标，从未完成走到真正达成。",
+        "action": "完成下一项任务",
+        "frames": [
+          [
+            "学习目标:0"
+          ],
+          [
+            "学习目标:33"
+          ],
+          [
+            "学习目标:67"
+          ],
+          [
+            "学习目标:100"
+          ]
+        ],
+        "insight": "Accomplish 强调经过努力，成功完成目标；这里的进度仅作示意。"
+      }
+    }
+  ]
+}
