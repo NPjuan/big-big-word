@@ -1,0 +1,127 @@
+{
+  "lesson": 17,
+  "date": "2027-01-02",
+  "title": "注意力、边界与选择",
+  "source": "daily",
+  "words": [
+    {
+      "word": "Filter",
+      "pronunciation": "/ˈfɪltər/ · verb / noun · 动词 / 名词",
+      "meaning": "过滤；筛选；过滤器",
+      "core": "让符合条件的东西通过，把其他东西拦在外面。",
+      "body": "想象一个咖啡滤网。你并没有让所有东西消失，而是有选择地保留自己需要的部分。\n\n**场景一：浏览信息**\n\nI use an app to filter out irrelevant news.\n\n我使用一个应用程序过滤掉无关的新闻。\n\n**场景二：英语词汇网站**\n\nYou can filter the vocabulary list by difficulty level.\n\n你可以根据难度等级筛选词汇列表。\n\n**词根词源**\n\n经中古拉丁语 *filtrum* 等历史词形发展而来，与 felt（毛毡）有词源联系。毛毡曾被用作过滤材料。\n\n从具体的物理过滤，逐渐扩展到信息、数据和内容的筛选。\n\n**常用搭配**\n\n| 搭配 | 含义 |\n|--------|--------|\n| filter out noise | 过滤掉噪音 |\n| filter information | 筛选信息 |\n| filter by category | 按类别筛选 |\n| apply a filter | 应用筛选条件 |\n\n**近义词与反义词辨析**\n\n| 单词 | 核心区别 |\n|--------|--------|\n| Select | 从多个选项中挑选 |\n| Screen | 根据标准进行检查和筛选 |\n| Filter | 通过条件保留或排除内容 |\n| Include（语义对照） | 将某事物纳入其中 |",
+      "motion": {
+        "mode": "cards",
+        "prompt": "同一批消息，用不同条件过滤。",
+        "action": "切换筛选条件",
+        "frames": [
+          [
+            "全部：新闻、英语词汇、广告、工作通知"
+          ],
+          [
+            "重要：工作通知、英语词汇"
+          ],
+          [
+            "学习：英语词汇"
+          ]
+        ],
+        "insight": "Filter 让符合所设条件的信息通过，而不是让所有信息消失。"
+      }
+    },
+    {
+      "word": "Ignore",
+      "pronunciation": "/ɪɡˈnɔːr/ · verb · 动词",
+      "meaning": "忽视；不理会；不予考虑",
+      "core": "某个事物存在，但你没有给予它应有的注意力。",
+      "body": "Ignore 并不一定意味着你没有看见，而可能是你看见了，却选择不理会。\n\n**场景一：专注学习**\n\nI try to ignore my phone notifications while studying.\n\n学习时，我尽量不理会手机通知。\n\n**场景二：身体发出的信号**\n\nYou shouldn't ignore persistent back pain.\n\n你不应该忽视持续存在的背部疼痛。\n\n**词根词源**\n\n# in-\n\n否定、不\n\n## +\n\n# gnarus\n\n知晓的、熟悉的\n\nNot knowing → Ignore\n\n源自拉丁语 ignorare，原有不知道、不认识的含义，后来发展出不予理会的用法。\n\n关联词：ignorance（无知）、ignorant（不了解的）。注意，现代英语中的 ignore 与 ignorant 并不等义。\n\n**常用搭配**\n\n| 搭配 | 含义 |\n|--------|--------|\n| ignore distractions | 忽略干扰 |\n| ignore advice | 不理会建议 |\n| ignore a warning | 无视警告 |\n| completely ignore | 完全不予理会 |\n\n**近义词与反义词辨析**\n\n| 单词 | 核心区别 |\n|--------|--------|\n| Overlook | 没有注意到，常常是无意的 |\n| Neglect | 疏于照顾或履行责任 |\n| Ignore | 不给予注意或不予理会 |\n| Acknowledge（旧词、反义对照） | 承认或确认某事的存在 |",
+      "motion": {
+        "mode": "flow",
+        "presentation": "static",
+        "prompt": "手机通知仍然存在，但你把注意力留给眼前的学习。",
+        "frames": [
+          [
+            "通知出现",
+            "已经看见",
+            "不予理会",
+            "继续学习"
+          ]
+        ],
+        "insight": "Ignore 不等于没看见，它可以是主动不理会。"
+      }
+    },
+    {
+      "word": "Restrict",
+      "pronunciation": "/rɪˈstrɪkt/ · verb · 动词",
+      "meaning": "限制；约束；限定",
+      "core": "缩小某个事物能够活动、使用或发展的范围。",
+      "body": "它不是完全禁止，而是画出一条不能随意跨越的边界。\n\n**场景一：管理手机使用时间**\n\nI've decided to restrict my social media use to 30 minutes a day.\n\n我决定将每天使用社交媒体的时间限制在30分钟以内。\n\n**场景二：网站权限设计**\n\nAccess to this page is restricted to registered users.\n\n只有注册用户才能访问这个页面。\n\n**词根词源**\n\n# re-\n\n向后、回缩\n\n## +\n\n# stringere\n\n拉紧、束紧\n\nDraw tight → Restrict\n\n源自拉丁语 restringere，具有束紧、约束的含义。\n\n相关词源家族：\n\n- Strict：严格的。\n- Constrain：约束。\n- Constraint：限制条件（旧词）。\n- Restriction：限制、限制规定。\n\n**常用搭配**\n\n| 搭配 | 含义 |\n|--------|--------|\n| restrict access | 限制访问 |\n| restrict movement | 限制活动 |\n| restrict spending | 限制支出 |\n| restrict A to B | 将 A 限定在 B 的范围内 |\n\n**近义词与反义词辨析**\n\n| 单词 | 核心区别 |\n|--------|--------|\n| Limit | 设定数量或程度的上限 |\n| Constrain | 受到条件或力量的约束 |\n| Restrict | 缩小允许活动的范围 |\n| Prohibit | 完全禁止某事 |\n| Allow（反义对照） | 允许 |\n| Expand（反义对照） | 扩大范围 |",
+      "motion": {
+        "mode": "bars",
+        "prompt": "每天社交媒体最多可用180分钟，逐步缩小允许使用的范围。",
+        "action": "收紧时间上限",
+        "frames": [
+          [
+            "允许180分钟:100"
+          ],
+          [
+            "允许90分钟:50"
+          ],
+          [
+            "允许30分钟:17"
+          ]
+        ],
+        "insight": "Restrict 是划定更小的允许范围，不一定完全禁止。"
+      }
+    },
+    {
+      "word": "Dedicate",
+      "pronunciation": "/ˈdedɪkeɪt/ · verb · 动词",
+      "meaning": "投入；奉献；专门用于",
+      "core": "将原本可以用于其他事情的资源，明确地交给某个特定目的。",
+      "body": "你的一天只有24小时。当你决定把其中一部分专门留给英语学习，这就是 dedicate。\n\n**场景一：培养学习习惯**\n\nI dedicate at least 20 minutes a day to learning English.\n\n我每天至少投入20分钟学习英语。\n\n**场景二：产品设计**\n\nWe dedicated an entire section of the website to interactive learning.\n\n我们将网站的整个板块专门用于互动学习。\n\n**词根词源**\n\n源自拉丁语 *dedicare*，意为正式宣告、奉献。\n\n# de-\n\n此处具有加强作用\n\n## +\n\n# dicare\n\n宣告、奉献\n\nSet apart for a purpose → Dedicate\n\n从正式奉献给某个对象，发展为将时间、精力或资源专门投入某个目的。\n\n关联词：dedicated（专注的；专用的）、dedication（投入、奉献）。\n\n**常用搭配**\n\n| 搭配 | 含义 |\n|--------|--------|\n| dedicate time to | 将时间投入…… |\n| dedicate yourself to | 致力于…… |\n| dedicate resources to | 将资源投入…… |\n| a dedicated workspace | 专用工作空间 |\n\n注意：dedicate A to doing something 中的 to 是介词，后面可以接动名词。\n\n**近义词与反义词辨析**\n\n| 单词 | 核心区别 |\n|--------|--------|\n| Spend | 花费时间或金钱 |\n| Allocate（旧词） | 分配资源 |\n| Commit（旧词） | 承诺投入并承担责任 |\n| Dedicate | 将资源专门用于某个目的 |\n| Devote | 投入，常带有较强的情感或热情 |\n| Divert（语义对照） | 将资源转移到其他用途 |",
+      "motion": {
+        "mode": "bars",
+        "prompt": "120分钟自由时间，把一部分专门留给英语学习。",
+        "action": "调整专用时间",
+        "frames": [
+          [
+            "英语20分钟:17",
+            "其他100分钟:83"
+          ],
+          [
+            "英语40分钟:33",
+            "其他80分钟:67"
+          ],
+          [
+            "英语60分钟:50",
+            "其他60分钟:50"
+          ]
+        ],
+        "insight": "Dedicate 强调把资源专门用于特定目的。"
+      }
+    },
+    {
+      "word": "Worthwhile",
+      "pronunciation": "/ˌwɜːrθˈwaɪl/ · adjective · 形容词",
+      "meaning": "值得的；有意义的；值得付出努力的",
+      "core": "一件事情带来的价值，值得你为它付出时间、金钱或精力。",
+      "body": "Worthwhile 并不意味着一件事很轻松，而是即使它很困难，你依然觉得值得。\n\n**场景一：长期学习**\n\nLearning a new language is challenging, but it's definitely worthwhile.\n\n学习一门新语言很有挑战性，但绝对值得。\n\n**场景二：旅行体验**\n\nThe journey was exhausting, but the beautiful scenery made it worthwhile.\n\n旅途令人疲惫，但美丽的风景让这一切变得值得。\n\n**词根词源**\n\n# worth\n\n价值、值得\n\n## +\n\n# while\n\n一段时间\n\nWorth your time → Worthwhile\n\n由 worth 与 while 组合而成，与表达 worth one's while（值得某人花费时间和精力）有关。\n\n**常用搭配**\n\n| 搭配 | 含义 |\n|--------|--------|\n| a worthwhile experience | 有价值的体验 |\n| a worthwhile investment | 值得的投资 |\n| a worthwhile project | 值得做的项目 |\n| make it worthwhile | 让这一切变得值得 |\n\n**近义词与反义词辨析**\n\n| 单词 | 核心区别 |\n|--------|--------|\n| Valuable | 本身具有价值 |\n| Meaningful | 具有意义 |\n| Rewarding | 能够带来回报或满足感 |\n| Worthwhile | 其价值值得你付出成本 |\n| Pointless（反义） | 没有意义的 |\n| Not worth the effort（反义） | 不值得付出努力 |\n\n**Worth、Worthy、Worthwhile 的区别**\n\n**This book is worth reading.**\n\n这本书值得阅读。\n\n**This idea is worthy of attention.**\n\n这个想法值得关注。\n\n**Reading this book is worthwhile.**\n\n阅读这本书是一件值得做的事。\n\n---\n\nWorth + 名词 / doing；Worthy of + 名词 / doing；Worthwhile 可直接作表语或修饰名词。",
+      "motion": {
+        "mode": "cards",
+        "presentation": "static",
+        "prompt": "同样投入30分钟，价值是否值得你付出的时间？",
+        "frames": [
+          [
+            "投入：30分钟",
+            "无目的地刷短视频：可能没有得到想要的价值"
+          ],
+          [
+            "投入：30分钟",
+            "认真学习英语：得到自己珍视的成长"
+          ]
+        ],
+        "insight": "Worthwhile 不是轻松，而是所得价值值得所付出的成本；判断因人和目标而异。"
+      }
+    }
+  ]
+}
